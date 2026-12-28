@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remoto Gaby</title>
+<meta name="description" content="Hazlo conmigo: paso a paso hacia tu primer trabajo remoto. Herramientas, guías y tips, desde cero y sin humo.">
+<link rel="canonical" href="https://remotogaby.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remotogaby.github.io/">
+<meta property="og:title" content="Remoto Gaby">
+<meta property="og:description" content="Hazlo conmigo: paso a paso hacia tu primer trabajo remoto. Herramientas, guías y tips, desde cero y sin humo.">
+<meta property="og:image" content="https://remotogaby.github.io/img/compartir.png">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--magenta:#D51C6B;--vino:#7A0A26;--rosa:#FAD2E1;--crema:#FAF7E4;--hoja:#FDF0F5;--naranja:#D95425;--linea:#F7C6D9;--margen:#F8AEA8;--perfo:#E8D5DB;
+  --lado:clamp(56px,9vw,132px);--mx:calc(var(--lado) - 18px);--suave:cubic-bezier(.2,.9,.25,1.12);interpolate-size:allow-keywords}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--vino);font:500 16px/1.6 Poppins,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:var(--magenta)}
+p{margin:0 0 14px;max-width:62ch}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:4px;border-radius:4px}
+
+/* cada sección es una hoja: margen y perforaciones de punta a punta */
+.hoja{position:relative;padding:clamp(48px,6.4vw,84px) clamp(18px,5vw,72px) clamp(48px,6.4vw,84px) calc(var(--lado) + clamp(0px,2vw,28px))}
+.hoja::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--mx);border-right:3px solid var(--margen);
+  background:radial-gradient(circle at 50% 50%,var(--perfo) 0 10px,transparent 10.8px) 50% 0/100% 150px repeat-y}
+.hoja>*{position:relative;max-width:1180px}
+.rayada{background:repeating-linear-gradient(#0000 0 43px,var(--linea) 43px 46px) var(--hoja)}
+.rosa{background:var(--rosa);--perfo:#fff}
+.crema{background:var(--crema)}
+.blanca{background:#fff}
+
+.apunte{font:700 clamp(23px,2.1vw,28px)/1 Caveat,cursive;color:var(--naranja);margin:0 0 12px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.3vw,44px)}h1 span{white-space:nowrap}
+h2{font-size:clamp(25px,2.6vw,34px);margin-bottom:22px}
+h3{font-size:18px;letter-spacing:-.025em}
+.b{display:inline-block;background:var(--magenta);color:#fff;padding:.02em .24em .1em;border-radius:6px;transform:rotate(-2deg);margin:.08em 0}
+.b.n{background:var(--naranja);transform:rotate(1.4deg)}
+h1 span,h2 span,h1 .b,h2 .b{display:table}
+.mono{font:700 13px/1.5 "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+
+.boton{display:inline-block;background:var(--magenta);color:#fff;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;padding:15px 22px;border-radius:6px;box-shadow:6px 7px 0 var(--vino);transition:transform .15s,box-shadow .15s}
+.boton:hover{transform:translate(3px,4px);box-shadow:3px 3px 0 var(--vino)}
+.nota{font-size:14px;margin:20px 0 0}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:26px;padding:10px clamp(18px,5vw,72px);min-height:64px;border-bottom:3px solid var(--linea)}
+header b{font-weight:800;letter-spacing:-.03em;font-size:18px;color:var(--magenta);margin-right:auto}
+header a{color:var(--vino);text-decoration:none;font-size:15px;padding:10px 0}
+header a:hover{color:var(--magenta)}
+header::after{content:"";position:absolute;inset:auto 0 -3px;height:3px;background:var(--magenta);transform:scaleX(var(--leido,0));transform-origin:0 0}
+header .boton{color:#fff;font-size:15px;padding:12px 18px;box-shadow:4px 4px 0 var(--vino)}
+header .boton:hover{color:#fff;box-shadow:2px 2px 0 var(--vino);transform:translate(2px,2px)}
+
+/* portada */
+.portada{padding-block:clamp(44px,6vw,80px)}
+.portada>div{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;max-width:1240px}
+.portada .lead{font-size:17px;margin:20px 0 26px;max-width:32em}
+.abanico{position:relative;aspect-ratio:1/.9}
+.abanico button{position:absolute;width:39%;left:calc(3% + var(--i)*11%);top:calc(12% + var(--y)*1%);--r:calc((var(--i) - 2.5)*5deg);box-shadow:7px 8px 0 #eeb3cb;transform:translate(var(--dx,0),0) rotate(var(--r));transition:transform .5s var(--suave)}
+/* zona de contacto un poco más alta: la hoja sube y no se escapa del cursor */
+.abanico button::after,.pasos li::after{content:"";position:absolute;inset:0 0 -14% 0;z-index:-1}
+.abanico .arriba{transform:translate(0,-8%) rotate(0) scale(1.05);z-index:3}
+.anim .abanico button{animation:reparte .9s calc(.25s + var(--i)*.1s) backwards var(--suave)}
+@keyframes reparte{from{transform:translate(calc((2.5 - var(--i))*30%),75%) rotate(0);opacity:0}}
+
+/* fila de documentos: se arrastra, y cada tarjeta abre su hoja */
+.fila{display:flex;gap:26px;overflow-x:auto;max-width:none!important;padding:26px 60px 30px 8px;margin:0 calc(clamp(18px,5vw,72px)*-1) 0 -8px;scrollbar-width:none;cursor:grab;list-style:none}
+.fila::-webkit-scrollbar{display:none}
+.fila.lleva{cursor:grabbing;user-select:none}
+.fila li{flex:0 0 clamp(186px,18vw,226px);transform:rotate(var(--t,0deg));transition:transform .6s var(--suave)}
+.fila button{display:block;width:100%;transition:transform .45s var(--suave)}
+.fila button:hover,.fila button:focus-visible{transform:translateY(-10px) rotate(calc(var(--t,0deg)*-1))}
+.losa{display:block;position:relative;aspect-ratio:1/1.16;overflow:hidden;background:var(--tono);margin-bottom:14px}
+.losa .pag{position:absolute;left:17%;top:13%;width:66%;transform:rotate(-3deg);box-shadow:5px 6px 0 #7a0a2626;transition:transform .5s var(--suave)}
+.fila button:hover .pag,.fila button:focus-visible .pag{transform:rotate(2deg) translateY(-5%) scale(1.07)}
+.fila strong{display:block;font-weight:800;font-size:16px;letter-spacing:-.02em;line-height:1.25}
+.fila small{display:block;font-size:13.5px;line-height:1.45;margin-top:4px}
+.fila i{font:700 12px/1 "Space Mono",monospace;letter-spacing:.14em;color:var(--magenta);display:block;margin-bottom:6px}
+.pag{display:block;background:#fff;aspect-ratio:794/1123;overflow:hidden;container-type:inline-size}
+.pag img{pointer-events:none}
+.riel{display:flex;align-items:center;gap:18px;margin-top:4px}
+.riel div{flex:1;height:3px;background:var(--linea);position:relative}
+.riel div::after{content:"";position:absolute;left:calc(var(--p,0)*100%);top:50%;width:15px;height:15px;border-radius:50%;background:var(--naranja);transform:translate(calc(var(--p,0)*-100%),-50%)}
+.riel button{font:800 22px/1 Poppins;color:var(--magenta);width:44px;height:44px;text-align:center;transition:transform .2s}
+.riel button:hover{transform:scale(1.25)}
+
+/* la hoja que se abre: un círculo crece desde donde tocaste */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:none;color:var(--vino);overflow:hidden}
+dialog::backdrop{background:none}
+.ola{position:absolute;inset:0;background:var(--magenta)}
+.ficha{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
+.ficha .hoja{min-height:100%;display:grid;align-content:center;padding-block:76px 40px}
+.abierta{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;max-width:1080px!important}
+.cerrar{position:absolute!important;top:16px;right:clamp(16px,4vw,54px);font-weight:600;font-size:15px;color:var(--magenta);min-height:44px;z-index:3}
+.pila{position:relative;width:min(100%,calc((100vh - 220px)*.707));margin:0 auto;perspective:1400px}
+.pila::before,.pila::after{content:"";position:absolute;inset:0;background:#fff;transform:rotate(2.6deg)}
+.pila::after{background:var(--hoja);transform:rotate(-1.6deg)}
+.pila>.pag{position:relative;z-index:1;width:100%;box-shadow:8px 9px 0 #7a0a2622}
+.pila>.sale{position:absolute;inset:0;z-index:2;transform-origin:0 50%;backface-visibility:hidden}
+.cinta{position:absolute;z-index:3;top:-13px;left:38%;width:100px;height:25px;background:#e889b0;transform:rotate(-4deg)}
+.pasa{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px auto 0;width:min(100%,calc((100vh - 220px)*.707))}
+.pasa .mono{font-size:11.5px;letter-spacing:.08em}
+.enlace{font-weight:600;font-size:15px;color:var(--magenta);min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.num{font:700 60px/1 "Space Mono",monospace;letter-spacing:-.06em;color:var(--magenta);opacity:.3;margin:0 0 6px}
+.abierta h2{margin-bottom:12px}
+.abierta ul{list-style:none;margin:0 0 20px;padding:0}
+.abierta li{padding:9px 0;border-bottom:2px solid #7a0a261f;font-size:15px}
+.rayada .abierta li{border-color:transparent;padding:6px 0}
+.datos{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0 0 22px}
+.datos b{display:block;font-weight:800;font-size:19px;letter-spacing:-.03em;color:var(--magenta)}
+.datos span{font-size:13.5px}
+.pie{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+.entra .abierta>*>*{animation:entra .55s calc(.3s + var(--n,0)*.06s) backwards var(--suave)}
+@keyframes entra{from{opacity:0;transform:translateY(26px)}}
+
+.tabla{padding:9cqw 6cqw;height:100%;font-size:2.75cqw;line-height:1.35;font-weight:500;text-align:left}
+.tabla b.t{display:block;font-weight:800;letter-spacing:-.03em;margin-bottom:4cqw;font-size:6cqw;line-height:1.1}
+.tabla table{width:100%;border-collapse:collapse}
+.tabla th{background:var(--magenta);color:#fff;text-align:left;padding:1.5cqw}
+.tabla td{padding:1.8cqw 1.5cqw;border-bottom:.4cqw solid var(--linea);vertical-align:top}
+.tabla ol{margin:0;padding-left:1.5em;font-size:4cqw;line-height:2;font-weight:600}
+
+/* entradas al bajar por la página */
+.anim .sube{opacity:0;transform:translateY(34px) rotate(var(--g,0deg));transition:opacity .6s,transform .8s var(--suave);transition-delay:calc(var(--n,0)*.09s)}
+.anim .ya .sube,.anim .sube.ya{opacity:1;transform:rotate(var(--g,0deg))}
+.anim h2 span{opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .6s var(--suave)}
+.anim h2 .b{opacity:1;transform:rotate(-2deg);clip-path:inset(-10% 100% -10% -4%);transition:clip-path .65s .25s cubic-bezier(.7,0,.2,1)}
+.anim h2 .b.n{transform:rotate(1.4deg);transition-delay:.5s}
+.anim .ya h2 span{opacity:1;transform:none}
+.anim .ya h2 .b{transform:rotate(-2deg);clip-path:inset(-10% -4% -10% -4%)}.anim .ya h2 .b.n{transform:rotate(1.4deg)}
+.anim .apunte,.anim .firma{clip-path:inset(-20% 100% -30% -2%);transition:clip-path .9s cubic-bezier(.5,0,.3,1)}
+.anim .firma{transition-duration:1.5s;transition-delay:.7s}
+.anim .ya .apunte,.anim .ya .firma{clip-path:inset(-20% -4% -30% -2%)}
+.anim h1 span{animation:entra .6s calc(var(--n)*.12s) backwards var(--suave)}
+.anim h1 .b{animation:tinta .6s calc(.1s + var(--n)*.16s) backwards cubic-bezier(.7,0,.2,1)}
+@keyframes tinta{from{clip-path:inset(-10% 100% -10% -4%)}to{clip-path:inset(-10% -4% -10% -4%)}}
+.anim .portada .lead,.anim .portada .boton,.anim .portada .nota{animation:entra .6s .7s backwards var(--suave)}
+.anim .si path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s calc(.25s + var(--n)*.14s) ease-out}
+.anim .ya .si path{stroke-dashoffset:0}
+.anim .firma svg{animation:late 1.6s 2s 3 ease-in-out}
+@keyframes late{30%{transform:scale(1.3)}60%{transform:scale(.95)}}
+.papel mark.cambia{animation:cambia .7s}
+@keyframes cambia{from{background:var(--rosa);box-shadow:0 0 0 5px var(--rosa)}}
+
+/* carta */
+.carta{--g:-1deg;background:#fff;max-width:660px!important;padding:clamp(26px,4vw,46px);transform:rotate(-1deg);box-shadow:10px 11px 0 var(--rosa)}
+.carta .apunte{font-size:32px}
+.firma{font:700 31px/1 Caveat,cursive;color:var(--magenta);margin:22px 0 0}
+.firma svg{width:21px;vertical-align:-3px;margin-left:6px}
+
+/* para quién */
+.dos{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,6vw,90px)}
+.si{list-style:none;margin:0;padding:0;font-size:16.5px;line-height:1.5}
+.si li{padding:0 0 16px 38px;position:relative}
+.si svg{position:absolute;left:0;top:0;width:25px;fill:none;stroke:var(--magenta);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dos h3{color:var(--naranja);margin:8px 0 12px}
+
+/* correo de prueba */
+.prueba{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.prueba label{display:block;font-weight:600;font-size:15px;margin-top:16px}
+.prueba input{width:100%;font:700 24px/1.2 Caveat,cursive;color:var(--magenta);background:none;border:0;border-bottom:3px solid var(--vino);border-radius:0;padding:6px 0;min-height:46px}
+.prueba input::placeholder{color:#a8506b;opacity:1}
+.papel{--g:.6deg;position:relative;background:#fff;padding:clamp(26px,4vw,46px);box-shadow:9px 10px 0 #eea9c4;transform:rotate(.6deg);font-size:15px}
+.papel p{margin-bottom:12px}
+.papel mark{background:none;color:var(--magenta);font-weight:600}
+.papel .boton{margin-top:10px}
+
+/* pasos */
+.pasos{display:flex;list-style:none;margin:0 0 40px;padding:10px 0 0;max-width:900px!important}
+.pasos li{flex:1;position:relative;padding:26px 30px 30px 26px;margin-right:-16px;min-height:220px;background:var(--rosa);box-shadow:7px 8px 0 #f0b3ca;--g:-3deg}
+.pasos li:nth-child(2){background:var(--crema);--g:1.6deg;box-shadow:7px 8px 0 #e6dfb4}
+.pasos li:nth-child(3){background:var(--hoja);--g:-1.2deg;box-shadow:7px 8px 0 #f3c9d9}
+.pasos li,.anim .pasos .sube.ya,.anim .ya .pasos .sube{transform:translate(var(--dx,0),0) rotate(var(--g));transition:transform .5s var(--suave),opacity .5s}
+.pasos li.arriba,.anim .ya .pasos .sube.arriba{transform:translateY(-14px) rotate(0) scale(1.04);z-index:3}
+.pasos i{display:block;font:700 38px/1 "Space Mono",monospace;letter-spacing:-.06em;color:var(--magenta);margin-bottom:14px}
+.pasos p{margin:6px 0 0;font-size:15px}
+
+/* preguntas */
+.faq{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 clamp(24px,4vw,60px);max-width:980px!important;margin-top:34px}
+.faq h3{color:var(--naranja);padding-top:14px}
+details{border-bottom:2px solid #eec9d3}
+summary{cursor:pointer;font-weight:600;font-size:16px;line-height:1.45;padding:14px 44px 14px 0;list-style:none;position:relative;transition:color .2s,padding .3s var(--suave)}
+summary:hover{color:var(--magenta);padding-left:8px}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:8px;top:24px;width:16px;height:3px;border-radius:2px;background:var(--magenta);transition:transform .35s var(--suave)}
+summary::after{transform:rotate(90deg)}
+details[open] summary::after{transform:rotate(0)}details[open] summary::before{transform:rotate(180deg)}
+details::details-content{height:0;overflow:clip;opacity:0;transition:height .35s ease,opacity .35s,content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+details p{font-size:15px;padding-bottom:4px}
+
+/* otros kits */
+.otros{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.otros a{display:block;background:#fff;color:var(--vino);text-decoration:none;padding:26px 24px 22px;box-shadow:8px 9px 0 #eea9c4;transition:transform .4s var(--suave);transform:rotate(var(--g));height:100%}
+.otros>div{--g:0deg}.otros a{--g:-1.4deg}.otros>:nth-child(2) a{--g:1deg}.otros>:nth-child(3) a{--g:-.6deg}
+.otros a:hover{transform:rotate(0) translateY(-8px)}
+.otros b{display:block;font:700 25px/1.05 Caveat;color:var(--naranja);margin-bottom:10px}
+.otros p{font-size:15px;margin:8px 0 16px}
+.otros u{color:var(--magenta);font-weight:600;text-underline-offset:5px}
+
+.final{padding-block:clamp(60px,8vw,110px)}
+.final p:not(.apunte){font-size:17px;margin:0 0 28px}
+footer{padding:26px clamp(18px,5vw,72px);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+footer b{font-weight:600;margin-right:auto}
+.fija{display:none}
+
+@media(max-width:860px){
+  :root{--lado:46px;--mx:34px}
+  .hoja::before{background-size:100% 120px;background-image:radial-gradient(circle at 50% 50%,var(--perfo) 0 7px,transparent 7.8px)}
+  header a:not(.boton){display:none}
+  .portada>div,.dos,.prueba,.otros,.abierta,.faq{grid-template-columns:minmax(0,1fr)}
+  .abanico{max-width:480px;width:100%}
+  .fila{gap:18px}
+  .fila li{flex-basis:min(58vw,220px)}
+  .pasos{display:block}
+  .pasos li{min-height:0;margin:0 0 -6px;padding:18px 20px 22px}
+  .pasos i{font-size:30px;margin-bottom:6px}
+  .faq h3{padding-top:22px}
+  .ficha .hoja{align-content:start;padding-block:66px 30px}
+  .pila,.pasa{width:min(74%,270px)}
+  .pasa{width:100%}
+  .num{font-size:42px}
+  h1{font-size:min(7.7vw,44px)}h2{font-size:min(6.1vw,34px)}h2 span{white-space:nowrap}
+  .fija{display:block;position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:3px solid var(--linea);padding:10px 16px 14px;transform:translateY(110%);transition:transform .25s}
+  .fija.ver{transform:none}
+  .fija .boton{display:block;text-align:center;box-shadow:none;padding:15px}
+  footer{padding-bottom:100px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.papel .cifra{font-weight:800;font-size:27px;letter-spacing:-.03em;line-height:1.2;margin:16px 0}.papel .cifra mark{font-weight:800}
+.papel .nota{margin:22px 0 0}
+
+
+
+/* ===== lo propio de la web (lo de arriba viene de las landings) ===== */
+html{scroll-padding-top:90px}
+.vista[hidden]{display:none}
+.anim .vista{animation:vista .35s}
+@keyframes vista{from{opacity:0}}
+header{padding-left:0;gap:clamp(14px,2.4vw,32px);min-height:68px}
+header .logo{align-self:flex-start;flex:none;width:84px;height:84px;margin:-10px auto -26px clamp(18px,5vw,72px);padding:0;z-index:2;overflow:hidden;box-shadow:5px 5px 0 var(--vino);transition:transform .4s var(--suave);transform-origin:50% 0}
+header .logo:hover{transform:rotate(-4deg)}
+header nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+header nav a{font-weight:600;padding:11px 0;white-space:nowrap;position:relative;isolation:isolate}
+header nav a::before{content:"";position:absolute;z-index:-1;inset:8px -9px;background:var(--magenta);border-radius:6px;transform:rotate(-2deg) scaleX(0);transform-origin:0 50%;transition:transform .35s var(--suave)}
+header nav a[aria-current]{color:#fff}
+header nav a[aria-current]::before{transform:rotate(-2deg)}
+
+/* portada con papeles de verdad */
+.escena{position:relative;aspect-ratio:1/.92;max-width:560px;width:100%;margin-inline:auto}
+.escena a{position:absolute;display:block;width:41%;box-shadow:8px 9px 0 #eeb3cb;transform:rotate(var(--r));transition:transform .5s var(--suave)}
+.escena a:hover,.escena a:focus-visible{transform:translateY(-10px) rotate(0) scale(1.03);z-index:2}
+.escena a:nth-child(1){left:0;top:20%;--r:-8deg}.escena a:nth-child(2){left:53%;top:6%;--r:7deg}.escena a:nth-child(3){left:25%;top:8%;--r:-1.500deg}
+.escena .cinta{top:-12px;left:30%;width:72px;height:22px}
+.mini{position:absolute;width:29%;left:65%;bottom:-12%;z-index:3;transform-origin:50% 100%}
+.mini img{display:block;width:100%;height:auto}
+.mini .cuerpo{position:relative}
+.mini .mano{position:absolute;inset:0;transform-origin:84.8% 38.9%}
+.anim .mini .mano{animation:saluda 4s 1.2s infinite ease-in-out}
+@keyframes saluda{0%,84%,100%{transform:none}10%,34%,58%{transform:rotate(26deg)}22%,46%,70%{transform:rotate(-5deg)}}
+.anim .mini .vaiven{animation:vaiven 4s 1.2s infinite ease-in-out;transform-origin:50% 100%}
+@keyframes vaiven{0%,84%,100%{transform:none}10%,34%,58%{transform:rotate(1.8deg)}22%,46%,70%{transform:rotate(-1.4deg)}}
+.baja{aspect-ratio:1/.76}
+.anim .escena a{animation:cae .8s calc(.2s + var(--i)*.14s) backwards var(--suave)}
+.anim .mini{animation:asoma .9s .85s backwards var(--suave)}
+@keyframes cae{from{opacity:0;transform:translateY(-60px) rotate(calc(var(--r)*3))}}
+@keyframes asoma{from{opacity:0;transform:translateY(50px)}}
+.dupla,.portada>.dupla{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+a.enlace{display:inline-flex;align-items:center}
+
+/* los cuatro momentos */
+.momentos{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(26px,5vw,76px);align-items:start}
+.lista button{display:flex;align-items:center;width:100%;min-height:58px;font-weight:800;font-size:clamp(20px,2vw,26px);letter-spacing:-.035em;line-height:1.1;transition:transform .3s var(--suave)}
+.lista button span{padding:.1em .26em .16em;border-radius:6px;margin-left:-.26em;background:linear-gradient(var(--magenta),var(--magenta)) 0/0 100% no-repeat;transition:background-size .35s,color .2s,transform .35s var(--suave)}
+.lista button:hover{transform:translateX(8px)}
+.lista [aria-selected=true] span{background-size:100% 100%;color:#fff;transform:rotate(-2deg)}
+.hojita{position:relative;background:#fff;padding:clamp(26px,3.6vw,44px);box-shadow:10px 11px 0 #e6dfb4;transform:rotate(.7deg)}
+.hojita>p{font-size:17px}
+.anim .hojita.gira>*:not(.cinta){animation:entra .45s backwards var(--suave)}
+.toma{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;align-items:center;text-decoration:none;color:var(--vino);padding:12px 0}
+.toma img{box-shadow:4px 5px 0 #7a0a2622;transform:rotate(-3deg);transition:transform .35s var(--suave)}
+.toma:hover img{transform:rotate(2deg) scale(1.07)}
+.toma .mono{color:var(--naranja);letter-spacing:.08em;display:block}
+.toma strong{display:block;font-weight:800;font-size:18px;letter-spacing:-.03em;line-height:1.2;text-decoration:underline;text-decoration-color:var(--magenta);text-decoration-thickness:2px;text-underline-offset:4px}
+.toma small{font-size:14px;line-height:1.45;display:block;margin-top:4px}
+
+/* lista de lo gratis */
+.filas{list-style:none;margin:0 0 26px;padding:0;max-width:980px!important}
+.filas a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px 30px;align-items:baseline;text-decoration:none;color:var(--vino);padding:17px 0;border-bottom:3px solid var(--linea);transition:padding .35s var(--suave)}
+.filas a:hover{padding-left:14px}
+.filas strong{font-weight:800;font-size:20px;letter-spacing:-.03em;line-height:1.2;transition:color .2s}
+.filas a:hover strong{color:var(--magenta)}
+.filas i{font:700 25px/1 Caveat;color:var(--naranja)}
+
+.rosa .filas a{border-color:#fff}
+
+/* kits: abanico de tres */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.tres a{display:block;text-decoration:none;color:var(--vino)}
+.trio{position:relative;display:block;aspect-ratio:1/.98;margin-bottom:16px}
+.trio img{position:absolute;width:56%;left:22%;top:5%;box-shadow:6px 7px 0 #7a0a2622;transition:transform .5s var(--suave)}
+.trio img:nth-child(1){transform:translate(-30%,5%) rotate(-9deg)}.trio img:nth-child(2){transform:translate(30%,5%) rotate(9deg)}
+a:hover .trio img:nth-child(1),a.trio:hover img:nth-child(1){transform:translate(-46%,6%) rotate(-14deg)}
+a:hover .trio img:nth-child(2),a.trio:hover img:nth-child(2){transform:translate(46%,6%) rotate(14deg)}
+a:hover .trio img:nth-child(3),a.trio:hover img:nth-child(3){transform:translateY(-5%) scale(1.04)}
+.tres h3{font-size:21px}.tres p{font-size:15px;margin:8px 0 10px}
+.precio{font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--magenta)}
+.kit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.kit .trio{max-width:460px;width:100%;margin:0 auto}
+.reves .trio{order:2}
+.kit ul{list-style:none;margin:0 0 20px;padding:0;columns:2;column-gap:34px}
+.kit li{font-size:15px;padding:7px 0;break-inside:avoid;border-bottom:2px solid #7a0a261f}
+.kit .precio{font-size:34px;margin:0 0 14px;line-height:1}
+.kit .precio small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--vino);margin-left:10px}
+
+/* recursos */
+.guia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(34px,5vw,72px)}
+.guia>div{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1fr);gap:26px;align-items:start}
+.guia img{box-shadow:7px 8px 0 #7a0a2620;transform:rotate(-2.500deg)}
+.guia>div+div img{transform:rotate(2deg)}
+.guia h3{font-size:22px;margin-bottom:8px}
+.guia p{font-size:15px}
+.test{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.marcas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border:0;margin:0;padding:0}
+.marcas label{display:flex;gap:12px;align-items:center;min-height:52px;font-size:15px;line-height:1.35;cursor:pointer;transition:color .2s}
+.marcas label:hover{color:var(--magenta)}
+.marcas input{appearance:none;flex:none;width:26px;height:26px;margin:0;border-bottom:3px solid var(--vino);cursor:pointer;background:no-repeat 50% 40%/0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23D51C6B' stroke-width='5.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 18l8 9L29 5'/%3E%3C/svg%3E");transition:background-size .3s var(--suave)}
+.marcas input:checked{background-size:24px;border-color:var(--magenta)}
+.marcas label:has(:checked){font-weight:600}
+.cuenta{position:sticky;top:96px;background:var(--hoja)}
+.cuenta h3{font-size:24px;margin:0 0 8px}
+.barras{margin:18px 0 0;padding:0;list-style:none}
+.barras li{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:14px;align-items:center;font-size:14px;line-height:1.3;padding:5px 0}
+.barras span{height:12px;background:var(--linea);position:relative}
+.barras span::after{content:"";position:absolute;inset:0;background:var(--magenta);transform:scaleX(var(--v,0));transform-origin:0 0;transition:transform .5s var(--suave)}
+.fichas{display:flex;flex-wrap:wrap;gap:4px 30px;margin-bottom:26px}
+.fichas button{font-weight:800;font-size:18px;letter-spacing:-.03em;min-height:48px}
+.fichas span{padding:.14em .4em .2em;border-radius:6px;margin-left:-.4em;display:inline-block;transition:.25s var(--suave)}
+.fichas button:hover{color:var(--magenta)}
+.fichas [aria-selected=true] span{background:var(--naranja);color:#fff;transform:rotate(-2deg)}
+.herr>p:first-child{max-width:66ch}
+
+/* quién soy */
+.polaroid{--g:3deg;position:relative;background:#fff;padding:16px 16px 0;max-width:380px;width:100%;margin:0 auto;box-shadow:10px 11px 0 #e99bbb;transform:rotate(3deg)}
+.polaroid p{font:700 30px/1 Caveat;color:var(--magenta);text-align:center;margin:0;padding:18px 0 20px}
+.historia{max-width:680px}
+.historia .cierre{font:700 30px/1.25 Caveat;color:var(--magenta);margin-top:26px;text-wrap:balance}
+.reglas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,52px) clamp(30px,6vw,90px)}
+.reglas h3{font-size:22px;color:var(--magenta);margin-bottom:8px}
+.reglas p{margin:0}
+.redes{list-style:none;margin:0;padding:0;max-width:760px!important}
+.redes a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;text-decoration:none;color:var(--vino);padding:14px 0;border-bottom:3px solid var(--linea);transition:padding .35s var(--suave)}
+.redes a:hover{padding-left:14px;color:var(--magenta)}
+.redes strong{font-weight:800;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.04em;line-height:1.2}
+
+footer{background:var(--rosa);padding:44px clamp(18px,5vw,72px);display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:26px 40px}
+footer strong{display:block;font-weight:800;font-size:22px;letter-spacing:-.035em;line-height:1.15;margin-bottom:8px}
+footer p{margin:0}
+footer nav a{display:block;color:var(--vino);padding:8px 0;font-size:15px}
+.mt{margin-top:26px}
+
+@media(max-width:1000px){.guia{grid-template-columns:minmax(0,1fr)}.test{grid-template-columns:minmax(0,1fr)}.cuenta{position:relative;top:0}}
+@media(max-width:860px){
+  header{gap:0;padding-right:14px}
+  header .boton{display:none}
+  header nav{gap:clamp(13px,4.4vw,30px)}
+  header nav a:not(.boton){display:block;font-size:14.500px}
+  header nav a::before{inset:8px -6px}
+  header .logo:not(.boton){display:block;width:74px;height:74px;margin:-10px auto -18px 14px}
+  .momentos,.kit{grid-template-columns:minmax(0,1fr)}
+  .reves .trio{order:0}
+  .escena{max-width:440px;margin-bottom:30px}
+  .filas a{grid-template-columns:minmax(0,1fr) auto}.filas a>span{grid-row:2;grid-column:1/-1;font-size:15px}
+  .tres{grid-template-columns:minmax(0,1fr);max-width:440px;gap:40px}
+  .trio{max-width:320px}
+  footer{grid-template-columns:1fr 1fr;padding-bottom:44px}footer>div{grid-column:1/-1}
+  body.kit-abierto footer{padding-bottom:110px}
+}
+@media(max-width:560px){
+  .marcas,.reglas{grid-template-columns:minmax(0,1fr)}
+  .kit ul{columns:1}
+  .guia>div{grid-template-columns:minmax(0,1fr)}.guia img{width:150px}
+  .hojita{padding:28px 20px 22px}
+  #v-kit-ia h1{font-size:min(7vw,44px)}
+  .fichas button{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio" aria-label="Remoto Gaby, inicio"><img src="img/logo.png" width="240" height="240" alt=""></a>
+  <nav aria-label="Principal"><a href="#inicio">Inicio</a><a href="#recursos">Recursos</a><a href="#kits">Kits</a><a href="#quien-soy">Quién soy</a></nav>
+  <a class="boton" id="cta" href="#test">Haz el test gratis</a>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<div class="vista propia" id="v-inicio">
+<section class="hoja rayada portada"><div>
+  <div>
+    <p class="apunte">hola, soy Gaby</p>
+    <h1><span>Hazlo conmigo:</span><span class="b">paso a paso</span><span class="b n">hacia tu primer</span><span>trabajo remoto</span></h1>
+    <p class="lead">Herramientas, guías y tips, desde cero y sin humo. Aquí no hay vacantes: te enseño y te acompaño.</p>
+    <div class="dupla"><button class="boton" data-baja="s-momento">¿Por dónde empiezo?</button><a class="enlace" href="#recursos">Ver lo gratis</a></div>
+  </div>
+  <div class="escena">
+    <a href="#kit-inicio" style="--i:0" aria-label="Kit de Inicio Remoto"><img src="img/inicio/00_1.jpg" width="794" height="1123" alt=""><em class="cinta"></em></a>
+    <a href="#kit-cliente" style="--i:1" aria-label="Kit Primer Cliente"><img src="img/cliente/00_1.jpg" width="794" height="1123" alt=""><em class="cinta"></em></a>
+    <a href="#guias" style="--i:2" aria-label="El Mapa, guía gratis"><img src="img/mapa.jpg" width="794" height="1123" alt=""><em class="cinta"></em></a>
+    <div class="mini"><div class="vaiven"><img class="mano" src="img/mini-halo.png" width="369" height="900" alt=""><img class="cuerpo" src="img/mini-cuerpo.png" width="369" height="900" alt="Caricatura de Gaby, que saluda con un cuaderno en la mano"><img class="mano" src="img/mini-mano.png" width="369" height="900" alt=""></div></div>
+  </div>
+</div></section>
+
+<section class="hoja crema" id="s-momento">
+  <p class="apunte">elige el tuyo</p>
+  <h2><span>¿En qué momento</span><span class="b">estás?</span></h2>
+  <div class="momentos">
+    <div class="lista" id="lista" role="tablist" aria-label="Tu momento" aria-orientation="vertical"></div>
+    <div class="hojita" id="hojita" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="hoja rosa">
+  <p class="apunte">para empezar hoy</p>
+  <h2><span>Esto te lo llevas</span><span class="b">gratis</span></h2>
+  <ul class="filas" id="gratis"></ul>
+</section>
+
+<section class="hoja">
+  <p class="apunte">cuando quieras avanzar más rápido</p>
+  <h2><span>Los kits: todo listo</span><span class="b">para llenar y usar</span></h2>
+  <div class="tres" id="tres"></div>
+</section>
+
+<section class="hoja crema">
+  <div class="carta sube">
+    <p class="apunte">Antes de que sigas:</p>
+    <p>Quiero ser tu guía y acompañarte en este proceso. Empezar puede dar nervios, y las respuestas a veces tardan en llegar. Es parte del camino, y no tienes que resolverlo todo hoy.</p>
+    <p>Hay tanta información que es fácil no saber por dónde entrar. Por eso aquí todo va un paso a la vez.</p>
+    <p><a href="#quien-soy">Conóceme un poco más</a></p>
+    <p class="firma">Hazlo conmigo, Gaby<svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#D51C6B" d="M12 21C5 15.500 1 12 1 7a5.800 5.800 0 0 1 11-2.600A5.800 5.800 0 0 1 23 7c0 5-4 8.500-11 14z"/></svg></p>
+  </div>
+</section>
+</div>
+
+<!-- ============ RECURSOS ============ -->
+<div class="vista propia" id="v-recursos" hidden>
+<section class="hoja crema portada"><div><div>
+  <p class="apunte">sin pagar nada</p>
+  <h1><span>Recursos gratis</span><span class="b">para usar hoy</span></h1>
+  <p class="lead">Un test para elegir por dónde empezar, dos guías que te llegan al correo y tres herramientas para llenar y copiar aquí mismo.</p>
+  <div class="dupla"><button class="boton" data-baja="s-test">Hacer el test</button><button class="enlace" data-baja="s-guias">Guías</button><button class="enlace" data-baja="s-copiar">Para llenar y copiar</button></div>
+  </div><div class="escena baja">
+    <a href="#calculadora" style="--i:0" aria-label="Tu tarifa mínima"><img src="img/inicio/02_2.jpg" width="794" height="1123" alt=""><em class="cinta"></em></a>
+    <a href="#guias" style="--i:1" aria-label="Dónde buscar"><img src="img/donde.jpg" width="794" height="1123" alt=""><em class="cinta"></em></a>
+    <a href="#guias" style="--i:2" aria-label="El Mapa"><img src="img/mapa.jpg" width="794" height="1123" alt=""><em class="cinta"></em></a>
+  </div></div>
+</section>
+
+<section class="hoja" id="s-test">
+  <p class="apunte">sin pensarlo mucho</p>
+  <h2><span>¿Cuál es</span><span class="b">tu puerta?</span></h2>
+  <p>Hay seis formas comunes de empezar desde cero. Marca todo lo que te salga natural y mira hacia cuál te inclinas.</p>
+  <div class="test">
+    <fieldset class="marcas" id="marcas" aria-label="Marca lo que te salga natural"></fieldset>
+    <div class="papel cuenta"><em class="cinta"></em><div id="puerta" aria-live="polite"></div><ul class="barras" id="barras"></ul></div>
+  </div>
+</section>
+
+<section class="hoja crema" id="s-guias">
+  <p class="apunte">te llegan al correo</p>
+  <h2><span>Dos guías</span><span class="b">para no perderte</span></h2>
+  <div class="guia">
+    <div class="sube"><img src="img/mapa.jpg" width="794" height="1123" alt="Portada de El Mapa" loading="lazy"><div><h3>El Mapa</h3><p>Para cuando no sabes qué tipo de trabajo te va.</p><p>Las seis puertas una por una: cómo es un día normal, qué ya sabes que te sirve, qué herramientas aprender y un plan de 7 días.</p><a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSdAn2I1xc_EiXWWHzCu4EdpEWvAiBmwd29LJVDbD6MLok9LJQ/viewform">Quiero El Mapa</a></div></div>
+    <div class="sube" style="--n:1"><img src="img/donde.jpg" width="794" height="1123" alt="Portada de Dónde buscar trabajo remoto" loading="lazy"><div><h3>Dónde buscar</h3><p>Para cuando ya sabes qué vas a ofrecer.</p><p>Las páginas que sí sirven, qué escribir en el buscador para que salga lo bueno y dos señales para no perder el tiempo.</p><a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSfTdT8LpBij7LNbrhH4efBJI2IRXXkrCRzpk6rXDR_e6J701w/viewform">Quiero la lista</a></div></div>
+  </div>
+</section>
+
+<section class="hoja rosa" id="s-copiar">
+  <p class="apunte">llénalo y es tuyo</p>
+  <h2><span>Tres herramientas</span><span class="b">para copiar</span></h2>
+  <div class="fichas" id="fichas" role="tablist" aria-label="Herramientas">
+    <button role="tab" id="t-calculadora" aria-controls="h-calculadora" aria-selected="true"><span>Tu tarifa mínima</span></button>
+    <button role="tab" id="t-correo" aria-controls="h-correo" aria-selected="false" tabindex="-1"><span>Correo para pedir accesos</span></button>
+    <button role="tab" id="t-pedido" aria-controls="h-pedido" aria-selected="false" tabindex="-1"><span>Pedido para la IA</span></button>
+  </div>
+  <div class="herr" id="h-calculadora" role="tabpanel" aria-labelledby="t-calculadora"><div class="prueba">
+    <div><p>Es la cuenta del Kit de Inicio Remoto. Escribe tus números y te queda un piso: por debajo de esa cifra, no te conviene aceptar.</p><label for="r-inicio-c-gana">¿Cuánto necesitas ganar al mes? (USD)</label><input id="r-inicio-c-gana" placeholder="600" autocomplete="off" inputmode="decimal" maxlength="7"><label for="r-inicio-c-gasto">¿Cuánto pagas para poder trabajar? (USD)</label><input id="r-inicio-c-gasto" placeholder="40" autocomplete="off" inputmode="decimal" maxlength="7"><label for="r-inicio-c-horas">¿Cuántas horas puedes trabajar al mes?</label><input id="r-inicio-c-horas" placeholder="100" autocomplete="off" inputmode="decimal" maxlength="5"><label for="r-inicio-c-cobra">¿Qué parte de esas horas se cobra? (%)</label><input id="r-inicio-c-cobra" placeholder="65" autocomplete="off" inputmode="decimal" maxlength="4"><label for="r-inicio-c-comi">¿Cuánto te quita la plataforma de pago? (%)</label><input id="r-inicio-c-comi" placeholder="6" autocomplete="off" inputmode="decimal" maxlength="4">
+    </div>
+    <div class="papel sube"><em class="cinta"></em>
+      <div id="r-inicio-texto">
+        <p><strong>Mi tarifa mínima</strong></p>
+        <p>Tengo que facturar <mark data-c="total"></mark> USD al mes, contando mis gastos.</p>
+        <p>De mis horas, se cobran <mark data-c="horas"></mark>. El resto se va en buscar clientes y responder correos.</p>
+        <p>Con la comisión, la cuenta da <mark data-c="exacta"></mark> USD por hora. La redondeo hacia arriba:</p>
+        <p class="cifra"><mark data-c="tarifa"></mark> USD por hora</p>
+        <p>Un paquete de 20 horas al mes serían <mark data-c="paquete"></mark> USD.</p>
+      </div>
+      <button class="boton" id="r-inicio-copiar">Copiar mi cuenta</button>
+      <p class="nota">Los números de ejemplo son inventados. No son una referencia de lo que se paga: tu cifra sale de los tuyos.</p>
+    </div>
+  </div>
+</div>
+  <div class="herr" id="h-correo" role="tabpanel" aria-labelledby="t-correo" hidden><div class="prueba">
+    <div>
+      <p>Es el correo 2 de los diez del Kit Primer Cliente, en su versión corta. Las contraseñas no viajan por correo ni por chat: pide que te agreguen con tu cuenta. Llena las líneas y cópialo.</p>
+      <label for="r-cliente-c-nombre">¿Cómo se llama tu cliente?</label><input id="r-cliente-c-nombre" placeholder="Paula" autocomplete="off" maxlength="40">
+      <label for="r-cliente-c-fecha">¿Qué día empiezas?</label><input id="r-cliente-c-fecha" placeholder="lunes" autocomplete="off" maxlength="40">
+      <label for="r-cliente-c-carpeta">¿Qué carpeta de Drive necesitas?</label><input id="r-cliente-c-carpeta" placeholder="Presupuestos" autocomplete="off" maxlength="60">
+      <label for="r-cliente-c-yo">¿Y tu nombre?</label><input id="r-cliente-c-yo" placeholder="Carolina" autocomplete="off" maxlength="40">
+    </div>
+    <div class="papel sube"><em class="cinta"></em>
+      <div id="r-cliente-texto">
+        <p><strong>Asunto: Accesos para empezar el <mark data-de="c-fecha"></mark></strong></p>
+        <p>Hola, <mark data-de="c-nombre"></mark>:</p>
+        <p>Para empezar el <mark data-de="c-fecha"></mark> necesito entrar a estas herramientas. Te dejo cómo darme acceso sin compartir contraseñas:</p>
+        <p>1. Google Drive: compárteme como Editor solo la carpeta «<mark data-de="c-carpeta"></mark>».</p>
+        <p>2. Google Calendar: compárteme tu calendario con permiso «Hacer cambios en eventos».</p>
+        <p>Por seguridad, prefiero no recibir contraseñas por correo ni por chat. Cuando terminemos, puedes quitarme cada acceso con un clic.</p>
+        <p><mark data-de="c-yo"></mark></p>
+      </div>
+      <button class="boton" id="r-cliente-copiar">Copiar el correo</button>
+    </div>
+  </div>
+</div>
+  <div class="herr" id="h-pedido" role="tabpanel" aria-labelledby="t-pedido" hidden><div class="prueba">
+    <div><p>La frase candado va al final de cada instrucción de Apuntes para tu IA. No impide que la IA se equivoque, pero ayuda a que pregunte en vez de rellenar. Completa las líneas y pega el pedido en Claude o ChatGPT.</p><label for="r-ia-c-que">¿Qué necesitas escribir?</label><input id="r-ia-c-que" placeholder="un correo para avisar un retraso" autocomplete="off" maxlength="90"><label for="r-ia-c-quien">¿Para quién es?</label><input id="r-ia-c-quien" placeholder="una clienta con la que ya trabajo" autocomplete="off" maxlength="90"><label for="r-ia-c-tono">¿Cómo quieres sonar?</label><input id="r-ia-c-tono" placeholder="cercano, con frases cortas" autocomplete="off" maxlength="90"><label for="r-ia-c-largo">¿Cuánto debe medir?</label><input id="r-ia-c-largo" placeholder="máximo 120 palabras" autocomplete="off" maxlength="90">
+    </div>
+    <div class="papel sube"><em class="cinta"></em>
+      <div id="r-ia-texto">
+        <p>Escribe un borrador de <mark data-de="c-que"></mark>.</p>
+        <p>Es para <mark data-de="c-quien"></mark>. Tono: <mark data-de="c-tono"></mark>. Largo: <mark data-de="c-largo"></mark>.</p>
+        <p><strong>Usa solo la información que te di. Si te falta algo, pregúntame antes de escribir. No inventes datos, cifras, nombres, links ni experiencia.</strong></p>
+        <p>Al final, aparte del borrador, dime qué parte te parece más débil.</p>
+        <p>Mis notas: [pega aquí tus notas, sin apellidos, teléfonos ni contraseñas]</p>
+      </div>
+      <button class="boton" id="r-ia-copiar">Copiar el pedido</button>
+      <p class="nota">Lee el borrador completo antes de enviarlo. Lleva tu nombre, no el de la IA.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="hoja final">
+  <h2><span>¿Quieres todo</span><span class="b">ya armado?</span></h2>
+  <p>Estas herramientas son una parte de los kits. Mira qué trae cada uno, página por página.</p>
+  <a class="boton" href="#kits">Ver los kits</a>
+</section>
+</div>
+
+<!-- ============ KITS ============ -->
+<div class="vista propia" id="v-kits" hidden>
+<section class="hoja rayada portada">
+  <p class="apunte">uno para cada momento</p>
+  <h1><span>¿Qué necesitas</span><span class="b">dejar listo?</span></h1>
+  <p class="lead">Son documentos para leer, llenar y usar, con ejemplos terminados. Los pagas una vez y te quedan. Puedes hojear páginas de verdad antes de comprar.</p>
+</section>
+<div id="tus-kits"></div>
+<section class="hoja">
+  <h2><span>Así te llega</span></h2>
+  <ol class="pasos" id="pasos">
+    <li class="sube" style="--n:1"><i>1</i><h3>Dejas tus datos</h3><p>Tu nombre, tu correo y tu país, en la primera página del formulario.</p></li>
+    <li class="sube" style="--n:2"><i>2</i><h3>Pagas tu kit</h3><p>En la segunda página están los datos de Binance, Pago Móvil y PayPal. Pagas, subes tu comprobante y yo lo reviso.</p></li>
+    <li class="sube" style="--n:3"><i>3</i><h3>Abres tu carpeta</h3><p>En menos de 24 horas te llega un correo con la carpeta del kit en Google Drive.</p></li>
+  </ol>
+  <div class="faq"><h3>Antes de elegir</h3><div>
+    <details open><summary>¿Con cuál empiezo?</summary><p>Si aún no has postulado, con el Kit de Inicio Remoto. Si ya estás postulando y quieres tener listo lo que mandas cuando te respondan, con el Kit Primer Cliente. Si no sabes qué tipo de trabajo te va, todavía con ninguno: haz primero el <a href="#test">test gratis</a>.</p></details>
+    <details><summary>¿Se repiten entre ellos?</summary><p>No. El de Inicio es para postular. El de Primer Cliente es para lo que viene después: portafolio, correos y orden. El de la IA son instrucciones para apoyarte en ella en los dos momentos.</p></details>
+    <details><summary>¿Con esto consigo trabajo?</summary><p>Eso no te lo puedo prometer, porque depende de muchas cosas. Los kits te dejan con todo listo; el resto es constancia.</p></details>
+    <details><summary>¿Hay reembolsos?</summary><p>No. Son archivos digitales y te llegan completos, así que no hago devoluciones. Por eso puedes hojear páginas de verdad antes de comprar. Lo que te llevas son herramientas para prepararte; el resultado depende de muchas cosas, y por eso no te lo puedo garantizar.</p></details>
+    <details><summary>¿Puedo comprar desde cualquier país?</summary><p>Sí. Si estás fuera de Venezuela, usa Binance o PayPal.</p></details>
+  </div></div>
+</section>
+</div>
+
+<!-- ============ QUIÉN SOY ============ -->
+<div class="vista propia" id="v-quien-soy" hidden>
+<section class="hoja rosa portada"><div>
+  <div>
+    <p class="apunte">mucho gusto</p>
+    <h1><span>Soy Gaby.</span><span class="b">Quiero ser tu guía</span><span class="b n">en lo remoto</span></h1>
+    <p class="lead">Creé Remoto Gaby para enseñar a personas de Latinoamérica a trabajar remoto, sobre todo como asistentes virtuales.</p>
+    <p>Aquí encuentras guías, herramientas y plantillas para empezar con orden: explicaciones claras, ejemplos prácticos y cada término definido.</p>
+  </div>
+  <div class="polaroid"><em class="cinta"></em><img src="img/gaby.jpg" width="844" height="1120" alt="Gaby, sonriendo a la cámara"><p>esta soy yo</p></div>
+</div></section>
+
+<section class="hoja crema">
+  <p class="apunte">cómo llegué hasta aquí</p>
+  <h2><span>Yo también</span><span class="b">empecé desde cero</span></h2>
+  <div class="historia sube">
+    <p>Hace muchos años pasé de lo presencial a lo remoto. Lo hice por mi cuenta, sin idea de cómo postular ni dónde buscar trabajo. Todo eso lo fui aprendiendo en el camino.</p>
+    <p>Desde entonces he trabajado como asistente virtual, especialista administrativa, responsable de campañas con influencers y gerente de operaciones y crecimiento. Lo he hecho como freelance y también en puestos fijos, así que conozco las dos modalidades.</p>
+    <p>De ahí nació Remoto Gaby. Me inspira acompañar a personas que están empezando como empecé yo, para que cuenten con una guía clara desde el primer paso.</p>
+    <p class="cierre">Si hoy sientes que no sabes por dónde ir, te entiendo. Yo también estuve ahí.</p>
+  </div>
+</section>
+
+<section class="hoja">
+  <p class="apunte">lo que puedes esperar de mí</p>
+  <h2><span>Así trabajo</span><span class="b">contigo</span></h2>
+  <ul class="reglas">
+    <li class="sube"><h3>Te acompaño con paciencia</h3><p>Al principio las respuestas pueden tardar, y es normal. No significa que lo estés haciendo mal. Vamos ajustando y seguimos.</p></li>
+    <li class="sube" style="--n:1"><h3>Te explico cada palabra</h3><p>Freelance, nicho, tarifa, portafolio. Si nunca has hecho este trabajo, no tienes por qué conocerlas.</p></li>
+    <li class="sube" style="--n:2"><h3>Vamos un paso a la vez</h3><p>Cada guía termina con algo hecho: una muestra, un mensaje, una cuenta. No con más pestañas abiertas.</p></li>
+    <li class="sube" style="--n:3"><h3>Te enseño a buscar</h3><p>Aquí no publico vacantes. Te muestro dónde están, cómo leerlas y cómo reconocer una estafa.</p></li>
+  </ul>
+</section>
+
+<section class="hoja crema">
+  <p class="apunte">escríbeme cuando quieras</p>
+  <h2><span>Me encuentras</span><span class="b">por aquí</span></h2>
+  <ul class="redes">
+    <li><a href="https://www.instagram.com/remoto.gaby"><strong>Instagram</strong><span>@remoto.gaby</span></a></li>
+    <li><a href="https://www.tiktok.com/@remoto.gaby"><strong>TikTok</strong><span>@remoto.gaby</span></a></li>
+    <li><a href="https://www.threads.net/@remoto.gaby"><strong>Threads</strong><span>@remoto.gaby</span></a></li>
+    <li><a href="mailto:remotogaby@gmail.com"><strong>Correo</strong><span>remotogaby@gmail.com</span></a></li>
+  </ul>
+</section>
+
+<section class="hoja final">
+  <h2><span>¿Empezamos</span><span class="b">por el principio?</span></h2>
+  <p>En unos minutos sabes hacia dónde se inclina lo que ya sabes hacer.</p>
+  <a class="boton" href="#test">Haz el test gratis</a>
+</section>
+</div>
+
+<!-- ============ LAS TRES PÁGINAS DE KIT ============ -->
+<div class="vista" id="v-kit-inicio" hidden>
+<section class="hoja rayada portada"><div>
+  <div>
+    <p class="apunte">para el día uno</p>
+    <h1><span>¿Qué te falta para</span><span class="b">mandar tu primera</span><span class="b n">postulación?</span></h1>
+    <p class="lead">El Kit de Inicio Remoto te ayuda a dejar listo lo que sabes hacer, cuánto cobrar, tu CV, el mensaje que mandas y dónde buscar.</p>
+    <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSetb3fCNieb8h380UT9Y1bqpk79wYu9nwOjDHEiub_SiZCvKg/viewform">Quiero el kit · US$7</a>
+    <p class="nota">Seis documentos y una planilla. Un solo pago, desde cualquier país.</p>
+  </div>
+  <div class="abanico" id="inicio-abanico"></div>
+</div></section>
+
+<section class="hoja" id="inicio-adentro">
+  <p class="apunte">tócalos, son las páginas de verdad</p>
+  <h2><span>Hojea el kit</span><span class="b">antes de comprarlo</span></h2>
+  <ul class="fila" id="inicio-fila"></ul>
+  <div class="riel"><button id="inicio-atras" aria-label="Documentos anteriores">←</button><div id="inicio-riel"></div><button id="inicio-adelante" aria-label="Más documentos">→</button></div>
+</section>
+
+<section class="hoja crema">
+  <div class="carta sube">
+    <p class="apunte">Hola, soy Gaby:</p>
+    <p>Lo que más frena una postulación es tener todo a medias: el CV sin terminar, el precio sin decidir y el mensaje en blanco.</p>
+    <p>Este kit ordena eso, un documento a la vez. No es un curso. Son herramientas para llenar, y cada una te deja algo hecho.</p>
+    <p>Que te contraten depende de muchas cosas, y las primeras respuestas pueden tardar. Es normal. Lo que quiero es que salgas a postular con todo listo, con más calma y sabiendo qué revisar.</p>
+    <p class="firma">Hazlo conmigo, Gaby<svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#D51C6B" d="M12 21C5 15.500 1 12 1 7a5.800 5.800 0 0 1 11-2.600A5.800 5.800 0 0 1 23 7c0 5-4 8.500-11 14z"/></svg></p>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2><span>Este kit es para ti</span><span class="b">si te suena esto</span></h2>
+  <div class="dos">
+    <ul class="si" id="inicio-si"></ul>
+    <div>
+      <h3>Y todavía no, si…</h3>
+      <p>Aún no sabes qué tipo de trabajo te gustaría hacer. Empieza por <a href="#guias">El Mapa</a>, que es gratis.</p>
+      <p>Ya te respondieron y tienes que preparar el portafolio y los correos. Eso está en el Kit Primer Cliente.</p>
+      <p>Buscas que alguien te dé trabajo. Aquí no hay vacantes: te enseño y te acompaño.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hoja rosa" id="inicio-correo">
+  <p class="apunte">este te lo llevas gratis</p>
+  <h2><span>Saca tu tarifa mínima</span><span class="b">con tus números</span></h2>
+  <div class="prueba">
+    <div><p>Es la cuenta del documento 02. Escribe tus números y te queda un piso: por debajo de esa cifra, no te conviene aceptar.</p><label for="inicio-c-gana">¿Cuánto necesitas ganar al mes? (USD)</label><input id="inicio-c-gana" placeholder="600" autocomplete="off" inputmode="decimal" maxlength="7"><label for="inicio-c-gasto">¿Cuánto pagas para poder trabajar? (USD)</label><input id="inicio-c-gasto" placeholder="40" autocomplete="off" inputmode="decimal" maxlength="7"><label for="inicio-c-horas">¿Cuántas horas puedes trabajar al mes?</label><input id="inicio-c-horas" placeholder="100" autocomplete="off" inputmode="decimal" maxlength="5"><label for="inicio-c-cobra">¿Qué parte de esas horas se cobra? (%)</label><input id="inicio-c-cobra" placeholder="65" autocomplete="off" inputmode="decimal" maxlength="4"><label for="inicio-c-comi">¿Cuánto te quita la plataforma de pago? (%)</label><input id="inicio-c-comi" placeholder="6" autocomplete="off" inputmode="decimal" maxlength="4">
+    </div>
+    <div class="papel sube"><em class="cinta"></em>
+      <div id="inicio-texto">
+        <p><strong>Mi tarifa mínima</strong></p>
+        <p>Tengo que facturar <mark data-c="total"></mark> USD al mes, contando mis gastos.</p>
+        <p>De mis horas, se cobran <mark data-c="horas"></mark>. El resto se va en buscar clientes y responder correos.</p>
+        <p>Con la comisión, la cuenta da <mark data-c="exacta"></mark> USD por hora. La redondeo hacia arriba:</p>
+        <p class="cifra"><mark data-c="tarifa"></mark> USD por hora</p>
+        <p>Un paquete de 20 horas al mes serían <mark data-c="paquete"></mark> USD.</p>
+      </div>
+      <button class="boton" id="inicio-copiar">Copiar mi cuenta</button>
+      <p class="nota">Los números de ejemplo son inventados. No son una referencia de lo que se paga: tu cifra sale de los tuyos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2><span>Así te llega</span></h2>
+  <ol class="pasos">
+    <li class="sube" style="--n:1"><i>1</i><h3>Dejas tus datos</h3><p>Tu nombre, tu correo y tu país, en la primera página del formulario.</p></li>
+    <li class="sube" style="--n:2"><i>2</i><h3>Pagas US$7</h3><p>En la segunda página están los datos de Binance, Pago Móvil y PayPal. Pagas, subes tu comprobante y yo lo reviso.</p></li>
+    <li class="sube" style="--n:3"><i>3</i><h3>Abres tu carpeta</h3><p>En menos de 24 horas te llega un correo con la carpeta del kit en Google Drive.</p></li>
+  </ol>
+  <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSetb3fCNieb8h380UT9Y1bqpk79wYu9nwOjDHEiub_SiZCvKg/viewform">Ir al formulario</a>
+</section>
+
+<section class="hoja crema" id="inicio-preguntas">
+  <p class="apunte">lo que yo también preguntaría</p>
+  <h2><span>Preguntas</span><span class="b">antes de comprar</span></h2>
+  <div class="faq"><h3>Sobre el kit</h3><div><details open><summary>¿Me sirve si nunca he trabajado remoto?</summary><p>Sí, está hecho para el día uno. Empieza por lo que ya sabes hacer, aunque lo hayas hecho en otro trabajo, en un negocio familiar o en tu casa.</p></details><details><summary>¿Con esto consigo trabajo?</summary><p>Eso no te lo puedo prometer, porque depende de muchas cosas. El kit te deja con todo listo para postular y con un registro para ver qué cambiar.</p></details><details><summary>¿Trae vacantes?</summary><p>No. Trae los sitios donde buscarlas, las palabras que conviene escribir en el buscador y cómo reconocer una estafa.</p></details><details><summary>¿Qué trae exactamente?</summary><p>Seis documentos, una guía corta para empezar y una planilla con calculadora de tarifas y registro de seguimiento.</p></details><details><summary>¿Es un curso con videos?</summary><p>No. Son documentos para leer y llenar. Cada uno te deja algo hecho: tu lista, tu tarifa, tu CV, tu mensaje.</p></details><details><summary>¿Los ejemplos son reales?</summary><p>No. El CV, la vacante y los números son inventados, y cada página lo dice. Están para que veas cómo queda todo lleno.</p></details><details><summary>¿En qué se diferencia del Kit Primer Cliente?</summary><p>Este es para postular. El Kit Primer Cliente es para lo que viene después: portafolio, correos con clientes y organización.</p></details></div></div>
+  <div class="faq"><h3>Para usarlo</h3><div><details><summary>¿Qué necesito para empezar?</summary><p>Una cuenta de Gmail con un nombre serio y un perfil de LinkedIn, aunque esté vacío. Canva es opcional.</p></details><details><summary>¿Puedo usarlo desde el celular?</summary><p>Para leerlo, sí. Para armar el CV y llenar la planilla es más cómodo en una computadora.</p></details><details><summary>¿Necesito saber inglés?</summary><p>El kit está en español y explica las palabras en inglés que aparecen en las vacantes. Algunos de los sitios que menciona sí son en inglés, y te digo cuáles.</p></details><details><summary>¿Cuánto tiempo me toma?</summary><p>La idea es que en una semana mandes cinco postulaciones bien hechas. Si necesitas más días, también sirve: lo importante es seguir el orden.</p></details><details><summary>¿Qué puedo editar?</summary><p>La planilla: la copias a tu Drive y la llenas. El CV y el mensaje los pasas a Google Docs o Canva con las plantillas del kit.</p></details><details><summary>¿Sirve solo para asistentes virtuales?</summary><p>Está pensado para eso. La cuenta de la tarifa, el registro y las señales de estafa te sirven también para otros trabajos remotos.</p></details></div></div>
+  <div class="faq"><h3>Pago y entrega</h3><div><details><summary>¿Cómo pago?</summary><p>Por Binance, Pago Móvil o PayPal. Son US$7 en cualquiera de los tres, en un solo pago.</p></details><details><summary>¿Puedo comprarlo desde otro país?</summary><p>Sí, desde cualquiera. Si estás fuera de Venezuela, usa Binance o PayPal.</p></details><details><summary>¿Hay reembolsos?</summary><p>No. Son archivos digitales y te llegan completos, así que no hago devoluciones. Por eso puedes hojear páginas de verdad antes de comprar. Lo que te llevas son herramientas para prepararte; el resultado depende de muchas cosas, y por eso no te lo puedo garantizar.</p></details><details><summary>¿Cuándo me llega?</summary><p>En menos de 24 horas. Reviso cada pago y te mando un correo con la carpeta del kit en Google Drive.</p></details><details><summary>¿Y si no veo el correo?</summary><p>Mira primero en Spam y en Promociones. Si no está, escríbeme por Instagram a @remoto.gaby con tu número de referencia.</p></details></div></div>
+</section>
+
+<section class="hoja rosa">
+  <h2><span>¿Estás en</span><span class="b">otro momento?</span></h2>
+  <div class="otros" id="inicio-otros"></div>
+</section>
+
+<section class="hoja final">
+  <p class="apunte">un documento a la vez</p>
+  <h2><span>Que tu primera postulación</span><span class="b">salga con</span><span class="b n">todo listo</span></h2>
+  <p>Seis documentos y una planilla por US$7.</p>
+  <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSetb3fCNieb8h380UT9Y1bqpk79wYu9nwOjDHEiub_SiZCvKg/viewform">Quiero el kit · US$7</a>
+</section>
+<dialog id="inicio-ficha" aria-labelledby="inicio-f-titulo"><div class="ola"></div><div class="ficha"></div></dialog><div class="fija" id="inicio-fija"><a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSetb3fCNieb8h380UT9Y1bqpk79wYu9nwOjDHEiub_SiZCvKg/viewform">Quiero el kit · US$7</a></div></div>
+<div class="vista" id="v-kit-cliente" hidden>
+<section class="hoja rayada portada"><div>
+  <div>
+    <p class="apunte">antes de que te digan «¿cuándo empiezas?»</p>
+    <h1><span>¿Qué tienes que</span><span>tener preparado</span><span class="b">antes de tu</span><span class="b n">primer cliente?</span></h1>
+    <p class="lead">El Kit Primer Cliente te deja listo el portafolio, los correos y el orden de trabajo. Lo armas una vez y lo usas con cada cliente.</p>
+    <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSdPz1HeVtuCimUqpQ7WpaOVGPcrR62G5MRgzLcF_e7fNyxwnQ/viewform">Quiero el kit · US$12</a>
+    <p class="nota">Seis documentos y dos archivos. Un solo pago, desde cualquier país.</p>
+  </div>
+  <div class="abanico" id="cliente-abanico"></div>
+</div></section>
+
+<section class="hoja" id="cliente-adentro">
+  <p class="apunte">tócalos, son las páginas de verdad</p>
+  <h2><span>Hojea el kit</span><span class="b">antes de comprarlo</span></h2>
+  <ul class="fila" id="cliente-fila"></ul>
+  <div class="riel"><button id="cliente-atras" aria-label="Documentos anteriores">←</button><div id="cliente-riel"></div><button id="cliente-adelante" aria-label="Más documentos">→</button></div>
+</section>
+
+<section class="hoja crema">
+  <div class="carta sube">
+    <p class="apunte">Hola, soy Gaby:</p>
+    <p>El primer cliente casi nunca avisa. Un día te responden y de golpe tienes que mandar un portafolio, escribir una bienvenida, pedir accesos y organizarte. Todo a la vez, y por primera vez.</p>
+    <p>Este kit es para que eso ya esté hecho antes de que pase.</p>
+    <p>Cuándo llega ese cliente depende de muchas cosas. Lo que quiero es que, cuando te escriban, tengas la tranquilidad de saber qué mandar y qué hacer el primer día.</p>
+    <p class="firma">Hazlo conmigo, Gaby<svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#D51C6B" d="M12 21C5 15.500 1 12 1 7a5.800 5.800 0 0 1 11-2.600A5.800 5.800 0 0 1 23 7c0 5-4 8.500-11 14z"/></svg></p>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2><span>Este kit es para ti</span><span class="b">si te suena esto</span></h2>
+  <div class="dos">
+    <ul class="si" id="cliente-si"></ul>
+    <div>
+      <h3>Y todavía no, si…</h3>
+      <p>Aún no sabes qué rol elegir. Empieza por <a href="#guias">El Mapa</a>, que es gratis.</p>
+      <p>Te falta el CV o el mensaje para postular. Eso está en el Kit de Inicio Remoto.</p>
+      <p>Buscas que alguien te dé trabajo. Aquí no hay vacantes: te enseño y te acompaño.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hoja rosa" id="cliente-correo">
+  <p class="apunte">este te lo llevas gratis</p>
+  <h2><span>Pide accesos</span><span class="b">sin pedir contraseñas</span></h2>
+  <div class="prueba">
+    <div>
+      <p>Es el correo 2 de los diez del kit, en su versión corta. Las contraseñas no viajan por correo ni por chat: pide que te agreguen con tu cuenta. Llena las líneas y cópialo.</p>
+      <label for="cliente-c-nombre">¿Cómo se llama tu cliente?</label><input id="cliente-c-nombre" placeholder="Paula" autocomplete="off" maxlength="40">
+      <label for="cliente-c-fecha">¿Qué día empiezas?</label><input id="cliente-c-fecha" placeholder="lunes" autocomplete="off" maxlength="40">
+      <label for="cliente-c-carpeta">¿Qué carpeta de Drive necesitas?</label><input id="cliente-c-carpeta" placeholder="Presupuestos" autocomplete="off" maxlength="60">
+      <label for="cliente-c-yo">¿Y tu nombre?</label><input id="cliente-c-yo" placeholder="Carolina" autocomplete="off" maxlength="40">
+    </div>
+    <div class="papel sube"><em class="cinta"></em>
+      <div id="cliente-texto">
+        <p><strong>Asunto: Accesos para empezar el <mark data-de="c-fecha"></mark></strong></p>
+        <p>Hola, <mark data-de="c-nombre"></mark>:</p>
+        <p>Para empezar el <mark data-de="c-fecha"></mark> necesito entrar a estas herramientas. Te dejo cómo darme acceso sin compartir contraseñas:</p>
+        <p>1. Google Drive: compárteme como Editor solo la carpeta «<mark data-de="c-carpeta"></mark>».</p>
+        <p>2. Google Calendar: compárteme tu calendario con permiso «Hacer cambios en eventos».</p>
+        <p>Por seguridad, prefiero no recibir contraseñas por correo ni por chat. Cuando terminemos, puedes quitarme cada acceso con un clic.</p>
+        <p><mark data-de="c-yo"></mark></p>
+      </div>
+      <button class="boton" id="cliente-copiar">Copiar el correo</button>
+    </div>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2><span>Así te llega</span></h2>
+  <ol class="pasos">
+    <li class="sube" style="--n:1"><i>1</i><h3>Dejas tus datos</h3><p>Tu nombre, tu correo y tu país, en la primera página del formulario.</p></li>
+    <li class="sube" style="--n:2"><i>2</i><h3>Pagas US$12</h3><p>En la segunda página están los datos de Binance, Pago Móvil y PayPal. Pagas, subes tu comprobante y yo lo reviso.</p></li>
+    <li class="sube" style="--n:3"><i>3</i><h3>Abres tu carpeta</h3><p>En menos de 24 horas te llega un correo con la carpeta del kit en Google Drive.</p></li>
+  </ol>
+  <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSdPz1HeVtuCimUqpQ7WpaOVGPcrR62G5MRgzLcF_e7fNyxwnQ/viewform">Ir al formulario</a>
+</section>
+
+<section class="hoja crema" id="cliente-preguntas">
+  <p class="apunte">lo que yo también preguntaría</p>
+  <h2><span>Preguntas</span><span class="b">antes de comprar</span></h2>
+  <div class="faq"><h3>Sobre el kit</h3><div><details open><summary>¿Me sirve si nunca he tenido un cliente?</summary><p>Sí, está hecho para eso. La guía trae ocho muestras de práctica para armar tu portafolio sin haber trabajado con nadie, y cada palabra rara viene explicada.</p></details><details><summary>¿Con esto consigo un cliente?</summary><p>Eso no te lo puedo prometer, porque depende de muchas cosas. El kit te prepara para lo que mandas y haces cuando alguien te responde.</p></details><details><summary>¿Qué trae exactamente?</summary><p>Seis documentos en PDF, 52 páginas en total, y dos archivos editables: una planilla de tareas y horas, y los diez correos para copiar y pegar.</p></details><details><summary>¿Es un curso con videos?</summary><p>No. Son documentos para leer y llenar, con ejemplos terminados. Avanzas leyendo, sin horarios ni clases.</p></details><details><summary>¿Sirve si no quiero hacer tareas administrativas?</summary><p>Sí. Uno de los dos portafolios de ejemplo es de ventas por Instagram y WhatsApp. Los correos y el orden te sirven con cualquier servicio.</p></details><details><summary>¿Los ejemplos son de personas reales?</summary><p>No. Son casos inventados y cada página lo dice. Están para que veas cómo queda un portafolio lleno.</p></details><details><summary>¿En qué se diferencia del Kit de Inicio Remoto?</summary><p>El Kit de Inicio es para postular: CV, mensaje, tarifa y dónde buscar. Este es para lo que viene después: portafolio, correos con clientes y organización.</p></details></div></div>
+  <div class="faq"><h3>Para usarlo</h3><div><details><summary>¿Qué necesito para empezar?</summary><p>Una cuenta de Google y una de Canva. Las versiones gratis alcanzan.</p></details><details><summary>¿Puedo usarlo desde el celular?</summary><p>Para leerlo, sí. Para armar el portafolio y llenar la planilla es más cómodo en una computadora.</p></details><details><summary>¿Necesito saber inglés?</summary><p>No, todo está en español. El último documento explica 14 palabras en inglés que aparecen mucho en este trabajo.</p></details><details><summary>¿Cuánto tiempo me toma?</summary><p>Hay una ruta de siete pasos, de una a dos horas cada uno. Puedes hacer uno por día o ir a tu ritmo.</p></details><details><summary>¿Qué puedo editar?</summary><p>La planilla y los correos: los copias a tu Drive y los cambias. La plantilla del portafolio la pasas a Canva en seis pasos, explicados en el documento 02.</p></details><details><summary>¿Lo puedo usar con más de un cliente?</summary><p>Sí. Lo armas una vez y con cada cliente nuevo cambias los datos: su carpeta, sus correos y sus horas.</p></details></div></div>
+  <div class="faq"><h3>Pago y entrega</h3><div><details><summary>¿Cómo pago?</summary><p>Por Binance, Pago Móvil o PayPal. Son US$12 en cualquiera de los tres, en un solo pago.</p></details><details><summary>¿Puedo comprarlo desde otro país?</summary><p>Sí, desde cualquiera. Si estás fuera de Venezuela, usa Binance o PayPal.</p></details><details><summary>¿Hay reembolsos?</summary><p>No. Son archivos digitales y te llegan completos, así que no hago devoluciones. Por eso puedes hojear páginas de verdad antes de comprar. Lo que te llevas son herramientas para prepararte; el resultado depende de muchas cosas, y por eso no te lo puedo garantizar.</p></details><details><summary>¿Cuándo me llega?</summary><p>En menos de 24 horas. Reviso cada pago y te mando un correo con la carpeta del kit en Google Drive.</p></details><details><summary>¿Y si no veo el correo?</summary><p>Mira primero en Spam y en Promociones. Si no está, escríbeme por Instagram a @remoto.gaby con tu número de referencia.</p></details></div></div>
+</section>
+
+<section class="hoja rosa">
+  <h2><span>¿Estás en</span><span class="b">otro momento?</span></h2>
+  <div class="otros" id="cliente-otros"></div>
+</section>
+
+<section class="hoja final">
+  <p class="apunte">ármalo con calma, antes de la prisa</p>
+  <h2><span>Que tu primer cliente</span><span class="b">te encuentre con</span><span class="b n">todo listo</span></h2>
+  <p>Seis documentos, dos archivos y 52 páginas por US$12.</p>
+  <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSdPz1HeVtuCimUqpQ7WpaOVGPcrR62G5MRgzLcF_e7fNyxwnQ/viewform">Quiero el kit · US$12</a>
+</section>
+<dialog id="cliente-ficha" aria-labelledby="cliente-f-titulo"><div class="ola"></div><div class="ficha"></div></dialog><div class="fija" id="cliente-fija"><a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLSdPz1HeVtuCimUqpQ7WpaOVGPcrR62G5MRgzLcF_e7fNyxwnQ/viewform">Quiero el kit · US$12</a></div></div>
+<div class="vista" id="v-kit-ia" hidden>
+<section class="hoja rayada portada"><div>
+  <div>
+    <p class="apunte">la IA ayuda, no trabaja por ti</p>
+    <h1><span>Seis instrucciones para</span><span class="b">que la IA te ayude</span><span class="b n">con tu trabajo</span><span>de asistente virtual</span></h1>
+    <p class="lead">Una entrevista para que la IA te conozca, instrucciones con ejemplos resueltos y las reglas para cuidar los datos de tus clientes.</p>
+    <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLScxgkTLKQaCZkf5Jccgz2k80c6FqGf2DId5cXTa6tIFZwtKtA/viewform">Quiero el kit · US$12</a>
+    <p class="nota">Siete documentos y dos archivos. Funciona con la versión gratis de Claude o ChatGPT.</p>
+  </div>
+  <div class="abanico" id="ia-abanico"></div>
+</div></section>
+
+<section class="hoja" id="ia-adentro">
+  <p class="apunte">tócalos, son las páginas de verdad</p>
+  <h2><span>Hojea el kit</span><span class="b">antes de comprarlo</span></h2>
+  <ul class="fila" id="ia-fila"></ul>
+  <div class="riel"><button id="ia-atras" aria-label="Documentos anteriores">←</button><div id="ia-riel"></div><button id="ia-adelante" aria-label="Más documentos">→</button></div>
+</section>
+
+<section class="hoja crema">
+  <div class="carta sube">
+    <p class="apunte">Hola, soy Gaby:</p>
+    <p>Gran parte de este trabajo es escribir: tu CV, tus postulaciones, correos, resúmenes. Una IA puede darte el primer borrador para que no arranques de la hoja en blanco.</p>
+    <p>También puede inventar cosas con total seguridad. Por eso este kit enseña las dos partes: cómo pedirle bien y cómo revisar lo que te entrega.</p>
+    <p>La IA te ayuda con el borrador, y tú le pones tu criterio y tu voz. La firma siempre es tuya.</p>
+    <p class="firma">Hazlo conmigo, Gaby<svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#D51C6B" d="M12 21C5 15.500 1 12 1 7a5.800 5.800 0 0 1 11-2.600A5.800 5.800 0 0 1 23 7c0 5-4 8.500-11 14z"/></svg></p>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2><span>Este kit es para ti</span><span class="b">si te suena esto</span></h2>
+  <div class="dos">
+    <ul class="si" id="ia-si"></ul>
+    <div>
+      <h3>Y todavía no, si…</h3>
+      <p>Aún no sabes qué rol elegir. Empieza por <a href="#guias">El Mapa</a>, que es gratis.</p>
+      <p>Te falta saber dónde buscar o cuánto cobrar. Eso está en el Kit de Inicio Remoto.</p>
+      <p>Quieres que la IA haga y envíe todo por ti. Aquí nada sale sin que lo leas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hoja rosa" id="ia-correo">
+  <p class="apunte">este te lo llevas gratis</p>
+  <h2><span>Arma un pedido</span><span class="b">con frase candado</span></h2>
+  <div class="prueba">
+    <div><p>La frase candado va al final de cada instrucción del kit. No impide que la IA se equivoque, pero ayuda a que pregunte en vez de rellenar. Completa las líneas y pega el pedido en Claude o ChatGPT.</p><label for="ia-c-que">¿Qué necesitas escribir?</label><input id="ia-c-que" placeholder="un correo para avisar un retraso" autocomplete="off" maxlength="90"><label for="ia-c-quien">¿Para quién es?</label><input id="ia-c-quien" placeholder="una clienta con la que ya trabajo" autocomplete="off" maxlength="90"><label for="ia-c-tono">¿Cómo quieres sonar?</label><input id="ia-c-tono" placeholder="cercano, con frases cortas" autocomplete="off" maxlength="90"><label for="ia-c-largo">¿Cuánto debe medir?</label><input id="ia-c-largo" placeholder="máximo 120 palabras" autocomplete="off" maxlength="90">
+    </div>
+    <div class="papel sube"><em class="cinta"></em>
+      <div id="ia-texto">
+        <p>Escribe un borrador de <mark data-de="c-que"></mark>.</p>
+        <p>Es para <mark data-de="c-quien"></mark>. Tono: <mark data-de="c-tono"></mark>. Largo: <mark data-de="c-largo"></mark>.</p>
+        <p><strong>Usa solo la información que te di. Si te falta algo, pregúntame antes de escribir. No inventes datos, cifras, nombres, links ni experiencia.</strong></p>
+        <p>Al final, aparte del borrador, dime qué parte te parece más débil.</p>
+        <p>Mis notas: [pega aquí tus notas, sin apellidos, teléfonos ni contraseñas]</p>
+      </div>
+      <button class="boton" id="ia-copiar">Copiar el pedido</button>
+      <p class="nota">Lee el borrador completo antes de enviarlo. Lleva tu nombre, no el de la IA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hoja">
+  <h2><span>Así te llega</span></h2>
+  <ol class="pasos">
+    <li class="sube" style="--n:1"><i>1</i><h3>Dejas tus datos</h3><p>Tu nombre, tu correo y tu país, en la primera página del formulario.</p></li>
+    <li class="sube" style="--n:2"><i>2</i><h3>Pagas US$12</h3><p>En la segunda página están los datos de Binance, Pago Móvil y PayPal. Pagas, subes tu comprobante y yo lo reviso.</p></li>
+    <li class="sube" style="--n:3"><i>3</i><h3>Abres tu carpeta</h3><p>En menos de 24 horas te llega un correo con la carpeta del kit en Google Drive.</p></li>
+  </ol>
+  <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLScxgkTLKQaCZkf5Jccgz2k80c6FqGf2DId5cXTa6tIFZwtKtA/viewform">Ir al formulario</a>
+</section>
+
+<section class="hoja crema" id="ia-preguntas">
+  <p class="apunte">lo que yo también preguntaría</p>
+  <h2><span>Preguntas</span><span class="b">antes de comprar</span></h2>
+  <div class="faq"><h3>Sobre el kit</h3><div><details open><summary>¿Me sirve si nunca he usado una IA?</summary><p>Sí. Empieza desde abrir una conversación, explica diez palabras básicas y trae cada texto listo para copiar y pegar.</p></details><details><summary>¿Qué IA necesito?</summary><p>Claude o ChatGPT, la que te resulte más cómoda. El kit funciona con la versión gratis de cualquiera de las dos.</p></details><details><summary>¿Qué trae exactamente?</summary><p>Siete documentos en PDF, 35 páginas en total, y dos archivos editables: Mis instrucciones y Mi ficha de asistente.</p></details><details><summary>¿Es un curso con videos?</summary><p>No. Son documentos para leer y textos para pegar, con un caso resuelto de principio a fin.</p></details><details><summary>¿En qué se diferencia de buscar prompts gratis?</summary><p>Aquí la IA primero te entrevista y arma tu ficha, así escribe con tus datos. Además, cada instrucción trae cómo revisar lo que te entrega.</p></details><details><summary>¿Los ejemplos son reales?</summary><p>No. Andrea, su clienta y sus mensajes son inventados, y cada página del caso lo dice.</p></details><details><summary>¿En qué se diferencia de los otros kits?</summary><p>El de Inicio es para postular y el Primer Cliente para organizarte con quien te contrata. Este te enseña a apoyarte en la IA en las dos etapas.</p></details></div></div>
+  <div class="faq"><h3>Usar la IA con cuidado</h3><div><details><summary>¿La IA va a hacer mi trabajo?</summary><p>No. Escribe borradores. Tú los lees, los corriges y decides qué se envía.</p></details><details><summary>¿Puedo pegar los correos de mi cliente?</summary><p>No. El kit te enseña a pasarle un resumen sin nombres, teléfonos ni datos privados, y trae la lista de lo que nunca se pega.</p></details><details><summary>¿Tengo que contarle a mi cliente que uso IA?</summary><p>Sí, al empezar. El documento 05 trae una forma de decirlo y qué hacer si prefiere que no la uses.</p></details><details><summary>¿Se va a notar que lo escribió una IA?</summary><p>Si lo mandas tal cual, puede ser. Por eso tu ficha incluye cómo escribes y qué palabras no usas, y la última versión la escribes tú.</p></details><details><summary>¿Y si la IA inventa algo?</summary><p>Puede pasar, aun con buenas instrucciones. El kit trae las señales para notarlo y una lista de diez puntos antes de enviar.</p></details><details><summary>¿El plan gratis tiene límites?</summary><p>Sí, un tope de mensajes. Si llegas, toca esperar unas horas. Por eso cada instrucción va completa en un solo mensaje.</p></details></div></div>
+  <div class="faq"><h3>Pago y entrega</h3><div><details><summary>¿Cómo pago?</summary><p>Por Binance, Pago Móvil o PayPal. Son US$12 en cualquiera de los tres, en un solo pago.</p></details><details><summary>¿Puedo comprarlo desde otro país?</summary><p>Sí, desde cualquiera. Si estás fuera de Venezuela, usa Binance o PayPal.</p></details><details><summary>¿Hay reembolsos?</summary><p>No. Son archivos digitales y te llegan completos, así que no hago devoluciones. Por eso puedes hojear páginas de verdad antes de comprar. Lo que te llevas son herramientas para prepararte; el resultado depende de muchas cosas, y por eso no te lo puedo garantizar.</p></details><details><summary>¿Cuándo me llega?</summary><p>En menos de 24 horas. Reviso cada pago y te mando un correo con la carpeta del kit en Google Drive.</p></details><details><summary>¿Y si no veo el correo?</summary><p>Mira primero en Spam y en Promociones. Si no está, escríbeme por Instagram a @remoto.gaby con tu número de referencia.</p></details></div></div>
+</section>
+
+<section class="hoja rosa">
+  <h2><span>¿Estás en</span><span class="b">otro momento?</span></h2>
+  <div class="otros" id="ia-otros"></div>
+</section>
+
+<section class="hoja final">
+  <p class="apunte">tú pones los datos y la firma</p>
+  <h2><span>Que la hoja en blanco</span><span class="b">empiece con</span><span class="b n">un borrador</span></h2>
+  <p>Siete documentos, dos archivos y 35 páginas por US$12.</p>
+  <a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLScxgkTLKQaCZkf5Jccgz2k80c6FqGf2DId5cXTa6tIFZwtKtA/viewform">Quiero el kit · US$12</a>
+</section>
+<dialog id="ia-ficha" aria-labelledby="ia-f-titulo"><div class="ola"></div><div class="ficha"></div></dialog><div class="fija" id="ia-fija"><a class="boton" data-compra href="https://docs.google.com/forms/d/e/1FAIpQLScxgkTLKQaCZkf5Jccgz2k80c6FqGf2DId5cXTa6tIFZwtKtA/viewform">Quiero el kit · US$12</a></div></div>
+
+</main>
+
+<footer>
+  <div><strong>Remoto Gaby</strong><p>Hazlo conmigo: paso a paso hacia tu primer trabajo remoto.</p></div>
+  <nav aria-label="Páginas"><a href="#inicio">Inicio</a><a href="#recursos">Recursos</a><a href="#kits">Kits</a><a href="#quien-soy">Quién soy</a></nav>
+  <nav aria-label="Redes"><a href="https://www.instagram.com/remoto.gaby">Instagram</a><a href="https://www.tiktok.com/@remoto.gaby">TikTok</a><a href="https://www.threads.net/@remoto.gaby">Threads</a><a href="mailto:remotogaby@gmail.com">remotogaby@gmail.com</a></nav>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),F='https://docs.google.com/forms/d/e/';
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!quieto)document.documentElement.classList.add('anim');
+
+const KITS={
+ inicio:{n:'Kit de Inicio Remoto',p:'US$7',cta:'¿Aún no has postulado?',t:'Para dejar lista tu primera postulación: lo que sabes hacer, cuánto cobrar, tu CV, tu mensaje y dónde buscar.',trae:'Seis documentos y una planilla',l:['Lo que ya sabes hacer','Cuánto cobrar','Tu CV remoto','El mensaje que mandas','Dónde buscar','Lleva la cuenta'],i:['03_1','04_1','00_1']},
+ cliente:{n:'Kit Primer Cliente',p:'US$12',cta:'¿Ya estás postulando?',t:'Para tener preparado tu portafolio, tus correos y tu orden de trabajo antes de que te digan que sí.',trae:'Seis documentos y dos archivos',l:['Guía del portafolio','Plantilla y ejemplos','Diez correos listos','Tu orden de trabajo','Recursos y herramientas','Planilla de tareas y horas'],i:['01_1','03_1','00_1']},
+ ia:{n:'Apuntes para tu IA',p:'US$12',cta:'¿Quieres apoyarte en la IA?',t:'Seis instrucciones para que la IA te ayude con tu trabajo de asistente virtual y cuides los datos de tus clientes.',trae:'Siete documentos y dos archivos',l:['Tu ficha de asistente','Instrucciones para postular','Instrucciones para el día a día','Un caso resuelto de principio a fin','Revisar y cuidar los datos','Atajos en una hoja'],i:['01_1','03_1','00_1']}};
+const trio=k=>KITS[k].i.map(x=>`<img src="img/${k}/${x}.jpg" width="794" height="1123" alt="">`).join('');
+$('tres').innerHTML=Object.entries(KITS).map(([k,x],i)=>`<a class="sube" style="--n:${i}" href="#kit-${k}"><span class="trio">${trio(k)}</span><h3>${x.n}</h3><p>${x.t}</p><span class="precio">${x.p}</span></a>`).join('');
+$('tus-kits').innerHTML=Object.entries(KITS).map(([k,x],i)=>`<section class="hoja ${['crema','blanca','crema'][i]}"><div class="kit${i%2?' reves':''}"><a class="trio" href="#kit-${k}" aria-label="Hojear ${x.n}">${trio(k)}</a><div><p class="apunte">${x.cta}</p><h2><span class="b${i%2?' n':''}">${x.n}</span></h2><p>${x.t}</p><ul>${x.l.map(t=>`<li>${t}</li>`).join('')}</ul><p class="precio">${x.p}<small>${x.trae}</small></p><a class="boton" href="#kit-${k}">Hojear el kit</a></div></div></section>`).join('');
+
+/* momentos: lo gratis primero, el kit después */
+const G={mapa:['#guias','mapa','Gratis','El Mapa','Seis puertas para empezar desde cero y tu primer paso esta semana.'],donde:['#guias','donde','Gratis','Dónde buscar','Las páginas que sí sirven y cómo filtrar.'],
+ test:['#test','inicio/01_1','Gratis','¿Cuál es tu puerta?','Un test corto con lo que ya sabes hacer.'],tarifa:['#calculadora','inicio/02_1','Gratis','Tu tarifa mínima','Pones tus números y te queda un piso.'],correo:['#correo','cliente/03_1','Gratis','Correo para pedir accesos','Sin pedir contraseñas. Lo llenas y lo copias.'],
+ ki:['#kit-inicio','inicio/00_1','US$7','Kit de Inicio Remoto','Tu CV, tu mensaje, cuánto cobrar y dónde buscar.'],kc:['#kit-cliente','cliente/00_1','US$12','Kit Primer Cliente','Portafolio, correos listos y tu orden de trabajo.'],ka:['#kit-ia','ia/00_1','US$12','Apuntes para tu IA','Seis instrucciones para tu trabajo de asistente virtual.']};
+const MOM=[
+ ['Estoy mirando','Te interesa lo remoto, pero no sabes qué harías ni si te sirve lo que ya sabes. Lo primero es elegir una puerta, una sola.',['test','mapa']],
+ ['Me estoy armando','Ya sabes por dónde vas. Ahora toca decir lo que sabes hacer, ponerle precio y tener algo que mandar.',['tarifa','ki']],
+ ['Estoy postulando','Buscas en pocos sitios, con las palabras correctas, y dejas listo lo que vas a mandar cuando te respondan.',['donde','kc']],
+ ['Ya empecé','Tienes a alguien esperando tu trabajo. Pide los accesos bien, ordénate y ahorra tiempo en lo que se repite.',['correo','ka']]];
+$('lista').innerHTML=MOM.map((m,i)=>`<button role="tab" id="m-${i}" aria-controls="hojita"><span>${m[0]}</span></button>`).join('');
+const pestanas=(caja,elige)=>{const b=[...caja.querySelectorAll('[role=tab]')];
+  const pon=(k,foco)=>{b.forEach((x,i)=>{x.setAttribute('aria-selected',i===k);x.tabIndex=i===k?0:-1});if(foco)b[k].focus();elige(k)};
+  b.forEach((x,i)=>{x.onclick=()=>pon(i);x.onkeydown=e=>{const s={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();pon((i+s+b.length)%b.length,1)}}});return pon};
+const ponMom=pestanas($('lista'),k=>{const h=$('hojita');h.setAttribute('aria-labelledby','m-'+k);
+  h.innerHTML=`<em class="cinta"></em><p>${MOM[k][1]}</p>`+MOM[k][2].map((g,i)=>{const x=G[g];return `<a class="toma" style="animation-delay:${.08+i*.08}s" href="${x[0]}"><img src="img/${x[1]}.jpg" width="794" height="1123" alt=""><span><span class="mono">${x[2]}</span><strong>${x[3]}</strong><small>${x[4]}</small></span></a>`}).join('');
+  h.classList.remove('gira');void h.offsetWidth;h.classList.add('gira')});
+ponMom(0);
+
+$('gratis').innerHTML=[['#test','¿Cuál es tu puerta?','Un test para saber por dónde empezar','aquí mismo'],['#guias','El Mapa','Las seis puertas y un plan de 7 días','a tu correo'],['#guias','Dónde buscar','Las páginas que sí sirven y cómo filtrar','a tu correo'],['#calculadora','Tu tarifa mínima','La cuenta, con tus números','aquí mismo'],['#correo','Correo para pedir accesos','Lo llenas y lo copias','aquí mismo'],['#pedido','Pedido para la IA','Con la frase que evita que invente','aquí mismo']]
+ .map((x,i)=>`<li class="sube" style="--n:${i*.6}"><a href="${x[0]}"><strong>${x[1]}</strong><span>${x[2]}</span><i>${x[3]}</i></a></li>`).join('');
+
+/* test de las seis puertas: mismas frases que El Mapa, mezcladas */
+const P=[
+ ['Asistente virtual general',['Me gusta tener mi agenda en orden','Soy quien organiza los planes del grupo','Respondo mensajes rápido y claro'],'Organiza tu propia semana en Google Calendar con colores por tipo de tarea y toma una captura. Es tu primera muestra para el portafolio.'],
+ ['Atención al cliente',['Tengo paciencia con gente molesta','Me gusta ayudar a resolver problemas','He atendido clientes antes'],'Escribe 5 respuestas modelo para preguntas típicas de una tienda: envíos, cambios, pagos, horarios y reclamos.'],
+ ['Asistente de redes',['Noto qué publicaciones funcionan y por qué','Me divierte diseñar en Canva','Escribo bien textos cortos'],'Elige un negocio de tu zona y diseña 3 publicaciones de ejemplo para él en Canva. No hace falta que sea tu cliente.'],
+ ['Datos y operaciones',['Me gusta que todo cuadre','Uso hojas de cálculo sin miedo','Prefiero trabajar con calma y concentración'],'Haz una hoja de Google Sheets que controle tus gastos del mes, con filtros y un total automático.'],
+ ['Asistente de tienda online',['Compro en línea y me fijo en los detalles','He vendido algo por redes','Me gusta seguir un pedido hasta que llega'],'Escribe la ficha completa de 3 productos inventados: nombre, descripción, medidas, precio y preguntas frecuentes.'],
+ ['Transcripción y subtítulos',['Escribo rápido y con buena ortografía','Me concentro bien con audífonos','Me gusta el trabajo detallista'],'Subtitula un video corto tuyo o de libre uso en CapCut y corrige a mano todos los errores.']];
+$('marcas').innerHTML=[0,1,2].flatMap(j=>P.map((p,i)=>`<label><input type="checkbox" id="m${i}${j}" data-p="${i}">${p[1][j]}</label>`)).join('');
+$('barras').innerHTML=P.map(p=>`<li>${p[0]}<span></span></li>`).join('');
+const cuenta=()=>{const n=P.map((_,i)=>document.querySelectorAll(`#marcas [data-p="${i}"]:checked`).length),max=Math.max(...n),g=P.filter((_,i)=>n[i]===max);
+  [...$('barras').children].forEach((l,i)=>{l.lastChild.style.setProperty('--v',n[i]/3);l.lastChild.setAttribute('role','img');l.lastChild.setAttribute('aria-label',`${n[i]} de 3`)});
+  $('puerta').innerHTML=!max?'<h3>Tu resultado aparece aquí</h3><p>Empieza a marcar. Elegir una puerta no te encierra: casi todo lo que aprendes en una te sirve en las otras.</p>'
+   :g.length>1?`<h3>Vas con ${g.length} puertas a la par</h3><p>${g.map(p=>p[0]).join(', ')}. Sigue marcando o elige la que más curiosidad te dé.</p>`
+   :`<p style="margin:0">Tu puerta, por ahora:</p><h3 style="color:var(--magenta)">${g[0][0]}</h3><p><strong>Tu primer paso esta semana.</strong> ${g[0][2]}</p><p><a href="#guias">Pide El Mapa y sigue el plan de 7 días</a></p>`};
+$('marcas').addEventListener('change',cuenta);cuenta();
+
+const HERR=['calculadora','correo','pedido'];
+const ponHerr=pestanas($('fichas'),k=>HERR.forEach((h,i)=>$('h-'+h).hidden=i!==k));
+
+/* papeles encimados de los pasos */
+const pasos=[...$('pasos').children];
+$('pasos').addEventListener('pointerover',e=>{if(e.pointerType!=='touch'){const k=pasos.findIndex(x=>x.contains(e.target));pasos.forEach((x,i)=>{x.classList.toggle('arriba',i===k);x.style.setProperty('--dx',i===k?'0px':Math.sign(i-k)*7+'%')})}});
+$('pasos').addEventListener('pointerleave',()=>pasos.forEach(x=>{x.classList.remove('arriba');x.style.setProperty('--dx','0px')}));
+
+{const P='r-inicio-',raiz=document.getElementById('h-calculadora'),$=i=>document.getElementById(P+i);
+const campos=["c-gana", "c-gasto", "c-horas", "c-cobra", "c-comi"];
+const pon=(k,t)=>{const m=raiz.querySelector(`[data-c="${k}"]`);if(m.textContent&&m.textContent!==t){m.classList.remove('cambia');void m.offsetWidth;m.classList.add('cambia')}m.textContent=t};
+const lee=i=>{const e=$(i),n=parseFloat((e.value.trim()||e.placeholder).replace(',','.'));return Number.isFinite(n)&&n>=0?n:NaN};
+const num=(n,d=0)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const llena=()=>{
+  const [gana,gasto,horas,cobra,comi]=campos.map(lee),h=horas*cobra/100,total=gana+gasto,exacta=Math.round(total/h*100)/100/(1-comi/100);
+  const bien=Number.isFinite(exacta)&&h>0&&cobra<=100&&comi<100,t=Math.ceil(exacta*2-1e-9)/2;
+  pon('total',bien?num(total,total%1?2:0):'…');pon('horas',bien?num(h,h%1?1:0):'…');pon('exacta',bien?num(exacta,2):'…');
+  pon('tarifa',bien?num(t,2):'…');pon('paquete',bien?num(t*20):'…')};
+campos.forEach(i=>$(i).oninput=llena);
+llena();
+$('copiar').onclick=async()=>{
+  const t=[...$('texto').children].map(x=>x.textContent).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent='Copiado'}
+  catch{const r=document.createRange();r.selectNodeContents($('texto'));getSelection().removeAllRanges();getSelection().addRange(r);$('copiar').textContent='Texto seleccionado: cópialo'}
+  setTimeout(()=>$('copiar').textContent='Copiar mi cuenta',2500)};
+}
+{const P='r-cliente-',raiz=document.getElementById('h-correo'),$=i=>document.getElementById(P+i);
+const campos=['c-nombre','c-fecha','c-carpeta','c-yo'];
+const llena=()=>raiz.querySelectorAll('[data-de]').forEach(m=>{const e=$(m.dataset.de);const t=e.value.trim()||e.placeholder;if(m.textContent&&m.textContent!==t){m.classList.remove('cambia');void m.offsetWidth;m.classList.add('cambia')}m.textContent=t});
+campos.forEach(i=>$(i).oninput=llena);
+llena();
+$('copiar').onclick=async()=>{
+  const t=[...$('texto').children].map(x=>x.textContent).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent='Copiado'}
+  catch{const r=document.createRange();r.selectNodeContents($('texto'));getSelection().removeAllRanges();getSelection().addRange(r);$('copiar').textContent='Texto seleccionado: cópialo'}
+  setTimeout(()=>$('copiar').textContent='Copiar el correo',2500)};
+}
+{const P='r-ia-',raiz=document.getElementById('h-pedido'),$=i=>document.getElementById(P+i);
+const campos=["c-que", "c-quien", "c-tono", "c-largo"];
+const llena=()=>raiz.querySelectorAll('[data-de]').forEach(m=>{const e=$(m.dataset.de);const t=e.value.trim()||e.placeholder;if(m.textContent&&m.textContent!==t){m.classList.remove('cambia');void m.offsetWidth;m.classList.add('cambia')}m.textContent=t});
+campos.forEach(i=>$(i).oninput=llena);
+llena();
+$('copiar').onclick=async()=>{
+  const t=[...$('texto').children].map(x=>x.textContent).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent='Copiado'}
+  catch{const r=document.createRange();r.selectNodeContents($('texto'));getSelection().removeAllRanges();getSelection().addRange(r);$('copiar').textContent='Texto seleccionado: cópialo'}
+  setTimeout(()=>$('copiar').textContent='Copiar el pedido',2500)};
+}
+
+const LANDING={};
+LANDING['inicio']=raiz=>{const P='inicio-';
+
+const F='https://docs.google.com/forms/d/e/',$=i=>document.getElementById(P+i);
+const COMPRA=F+'1FAIpQLSetb3fCNieb8h380UT9Y1bqpk79wYu9nwOjDHEiub_SiZCvKg/viewform';
+
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!quieto)document.documentElement.classList.add('anim');
+// número, título, resumen, muestras, qué hay adentro, datos
+const DOCS=[
+ ["00", "Empieza aquí", "El orden que funciona y el vocabulario.", ["00_1", "00_2"], ["Lo que trae el kit y en qué orden usarlo", "Lo que necesitas antes de empezar", "Las palabras que aparecen en las vacantes, explicadas"], [["3", "páginas"], ["PDF", "para leer"]]],
+ ["01", "Lo que ya sabes hacer", "Tu experiencia, dicha como servicio.", ["01_1", "01_2"], ["Una lista de tareas por área para marcar", "Lo que hiciste en otros trabajos o en tu casa, escrito como servicio", "Cómo elegir los tres servicios que vas a ofrecer"], [["3", "páginas"], ["3", "servicios para elegir"]]],
+ ["02", "Cuánto cobrar", "Una tarifa que sale de tus números.", ["02_1", "02_2"], ["La cuenta paso a paso, con un ejemplo resuelto", "Por hora, por paquete o por proyecto", "Qué contestar cuando te preguntan el precio"], [["3", "páginas"], ["3", "formas de cobrar"]]],
+ ["03", "Tu CV remoto", "Qué poner, qué quitar y un ejemplo.", ["03_1", "03_2"], ["Qué cambia en un CV para trabajo remoto", "Un CV de ejemplo completo, con datos inventados", "La plantilla para armar el tuyo", "Tu perfil de LinkedIn en cinco líneas"], [["4", "páginas"], ["1", "CV terminado"]]],
+ ["04", "El mensaje que mandas", "Una base que adaptas a cada vacante.", ["04_1", "04_3"], ["La plantilla, parte por parte", "Un mensaje de ejemplo junto a su vacante, los dos inventados", "Versiones cortas para grupos y perfiles", "El seguimiento, sin insistir de más"], [["4", "páginas"], ["1", "plantilla para adaptar"]]],
+ ["05", "Dónde buscar", "Tres sitios bastan.", ["05_1", "05_3"], ["Los sitios más usados desde América Latina", "Las palabras para buscar en español y en inglés", "Una rutina de 45 minutos al día", "Cómo reconocer una estafa antes de mandar tus datos"], [["4", "páginas"], ["45", "minutos al día"]]],
+ ["06", "Lleva la cuenta", "Para saber qué cambiar.", ["06_1", "06_3"], ["El registro de tus postulaciones", "El repaso de treinta segundos antes de enviar", "Qué revisar si llegas a veinte sin respuesta"], [["4", "páginas"], ["30", "segundos de repaso"]]],
+ ["+", "Planilla del kit", "Tu tarifa y tus seguimientos.", ["<span class=\"tabla\" style=\"display:block\"><b class=\"t\">Seguimiento de clientes</b><table><tr><th>Empresa o persona</th><th>Canal</th><th>Estado</th><th>Alerta</th></tr><tr><td>Café de María</td><td>Instagram</td><td>Enviada</td><td>HAZ SEGUIMIENTO</td></tr><tr><td>Estudio de yoga</td><td>LinkedIn</td><td>Respondió</td><td>—</td></tr><tr><td>Tienda de velas</td><td>Correo</td><td>Enviada</td><td>Faltan 2 días</td></tr><tr><td>Agencia de asistentes</td><td>Formulario</td><td>Enviada</td><td>Faltan 4 días</td></tr><tr><td>Clínica dental</td><td>WhatsApp</td><td>Cerrada</td><td>—</td></tr></table></span>"], ["Una calculadora de tarifas: pones tus números y ella hace la cuenta", "Un registro que avisa cuándo toca hacer seguimiento", "Una lista para tus próximos veinte contactos"], [["3", "hojas para llenar"], ["Google Sheets", "para editar"]]]];
+const TONOS=['crema','blanca'],COLOR=['#F3EDC2','#F5B9D0'];
+const hoja=(c,alt='')=>`<span class="pag">${c[0]==='<'?c:`<img src="img/inicio/${c}.jpg" width="794" height="1123" decoding="sync" draggable="false" alt="${alt}">`}</span>`;
+
+/* hojas encimadas: la que tocas se endereza y las demás le hacen lugar */
+function separa(caja,paso){
+  const h=[...caja.children];
+  const abre=k=>h.forEach((e,i)=>{e.classList.toggle('arriba',i===k);
+    e.style.setProperty('--dx',k<0||i===k?'0px':`${Math.sign(i-k)*paso/Math.sqrt(Math.abs(i-k))}%`)});
+  const cual=e=>h.findIndex(x=>x.contains(e.target));
+  caja.addEventListener('pointerover',e=>{if(e.pointerType!=='touch'){const k=cual(e);if(k>=0){caja.dataset.toco=1;abre(k)}}});
+  caja.addEventListener('pointerleave',()=>abre(-1));
+  caja.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){caja.dataset.toco=1;abre(cual(e))}});
+  caja.addEventListener('focusout',()=>abre(-1));
+  return abre;
+}
+
+$('abanico').innerHTML=[[0, "00_1"], [1, "01_2"], [2, "02_1"], [3, "03_2"], [4, "04_3"], [5, "05_1"]].map(([n,c],i)=>`<button style="--i:${i};--y:${Math.round((i-2.5)**2*2.4)}" data-d="${n}" aria-label="Abrir ${DOCS[n][1]}"><img src="img/inicio/${c}.jpg" width="794" height="1123" alt=""></button>`).join('');
+const abreAbanico=separa($('abanico'),26);
+/* al llegar, el abanico se presenta solo una vez */
+if(!quieto)[0,1,2,3,4,5,-1].forEach((k,n)=>setTimeout(()=>$('abanico').dataset.toco||abreAbanico(k),2000+n*750));
+separa(raiz.querySelector('.pasos'),7);
+
+$('fila').innerHTML=DOCS.map((x,i)=>`<li style="--t:${[-2,1.4,-1,2,-1.6,1,-2,1.6][i%8]}deg;--tono:${COLOR[i%2]}"><button data-d="${i}" aria-haspopup="dialog"><span class="losa">${hoja(x[3][0])}</span><i>${x[0]==='+'?'archivo':x[0]}</i><strong>${x[1]}</strong><small>${x[2]}</small></button></li>`).join('');
+{ const f=$('fila');let x0=0,s0=0,baja=false,movio=false;
+  const mide=()=>$('riel').style.setProperty('--p',f.scrollLeft/Math.max(1,f.scrollWidth-f.clientWidth));
+  f.addEventListener('scroll',mide,{passive:true});addEventListener('resize',mide);
+  f.onpointerdown=e=>{movio=false;if(e.pointerType!=='mouse'||e.button)return;baja=true;x0=e.clientX;s0=f.scrollLeft};
+  addEventListener('pointermove',e=>{if(!baja)return;const m=e.clientX-x0;if(Math.abs(m)>6){movio=true;f.classList.add('lleva')}if(movio)f.scrollLeft=s0-m});
+  addEventListener('pointerup',()=>{baja=false;f.classList.remove('lleva')});
+  f.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!movio)abreFicha(+b.dataset.d,e,b)});
+  const corre=n=>f.scrollBy({left:n*f.clientWidth*.7,behavior:quieto?'auto':'smooth'});
+  $('atras').onclick=()=>corre(-1);$('adelante').onclick=()=>corre(1);
+}
+$('abanico').addEventListener('click',e=>{const b=e.target.closest('button');if(b)abreFicha(+b.dataset.d,e,b)});
+
+/* la ficha: entra como un círculo de color desde el punto exacto que tocaste */
+const caja=$('ficha'),ola=caja.querySelector('.ola'),papel=caja.querySelector('.ficha');
+let d=0,p=0,punto=[0,0],cerrando=false;
+const circulo=(el,abre,espera,dura)=>{
+  const [x,y]=punto,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+  const k=[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`];
+  return el.animate({clipPath:abre?k:k.reverse()},{duration:dura,delay:espera,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});
+};
+function arma(){
+  const x=DOCS[d],sig=(d+1)%DOCS.length;
+  papel.innerHTML=`<div class="hoja ${TONOS[d%2]}"><button class="cerrar enlace" data-cierra>Cerrar</button><div class="abierta">
+    <div><div class="pila">${hoja(x[3][0],x[1]+', portada')}<em class="cinta"></em></div>
+      <div class="pasa" style="--n:1"><span class="mono" aria-live="polite"></span>${x[3].length>1?'<button class="enlace" data-pasa>Pasar la página</button>':''}</div></div>
+    <div><p class="num" style="--n:1">${x[0]}</p><h2 id="${P}f-titulo" style="--n:2">${x[1]}</h2>
+      <ul style="--n:4">${x[4].map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="datos" style="--n:6">${x[5].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+      <div class="pie" style="--n:7"><a class="boton" href="${COMPRA}">Quiero el kit · US$7</a><button class="enlace" data-sigue="${sig}">Siguiente: ${DOCS[sig][1]}</button></div></div>
+  </div></div>`;
+  papel.scrollTop=0;p=0;cuenta();
+}
+const cuenta=()=>papel.querySelector('.pasa .mono').textContent=DOCS[d][3].length>1?`Muestra ${p+1} de ${DOCS[d][3].length}`:'Así se ve el archivo';
+function abreFicha(k,e,b){
+  const q=b.getBoundingClientRect();
+  punto=e.detail?[e.clientX,e.clientY]:[q.x+q.width/2,q.y+q.height/2];
+  d=k;arma();papel.classList.toggle('entra',!quieto);
+  if(!caja.open){caja.showModal();document.documentElement.style.overflow='hidden'}
+  if(!quieto){circulo(ola,1,0,680);circulo(papel,1,75,700)}
+}
+async function cierra(){
+  if(cerrando)return;cerrando=true;
+  if(!quieto){const a=circulo(papel,0,0,480),b=circulo(ola,0,90,480);await Promise.all([a.finished,b.finished]).catch(()=>{})}
+  caja.close();document.documentElement.style.overflow='';caja.querySelectorAll('.ola,.ficha').forEach(x=>x.getAnimations().forEach(a=>a.cancel()));cerrando=false;
+}
+caja.addEventListener('cancel',e=>{e.preventDefault();cierra()});
+caja.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if('cierra' in b.dataset)cierra();
+  else if(b.dataset.sigue){ola.style.background=COLOR[d%2];abreFicha(+b.dataset.sigue,e,b);papel.querySelector('.cerrar').focus();setTimeout(()=>ola.style.background='',800)}
+  else if('pasa' in b.dataset){
+    const pila=papel.querySelector('.pila'),vieja=pila.querySelector('.pag:not(.sale)');
+    p=(p+1)%DOCS[d][3].length;cuenta();
+    vieja.insertAdjacentHTML('beforebegin',hoja(DOCS[d][3][p],DOCS[d][1]+', página de muestra'));
+    pila.querySelectorAll('.sale').forEach(x=>x.remove());vieja.classList.add('sale');
+    if(quieto)vieja.remove();
+    else vieja.animate({transform:['rotateY(0)','rotateY(-100deg)'],opacity:[1,1,0]},{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.then(()=>vieja.remove());
+  }
+});
+
+$('si').innerHTML=["Crees que no tienes nada que ofrecer porque nunca trabajaste remoto", "Tienes un CV, pero está hecho para una oficina", "Te preguntan cuánto cobras y no sabes qué decir", "Mandas el mismo mensaje a todas las vacantes", "Has postulado, pero no sabes a cuántas ni qué pasó"]
+ .map((t,i)=>`<li class="sube" style="--n:${i}"><svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18l8 9L29 5"/></svg>${t}</li>`).join('');
+
+$('otros').innerHTML=[
+ ["estoy mirando", "El Mapa", "Seis puertas para empezar desde cero y tu primer paso esta semana.", "Gratis", "#guias"],
+ ["tengo que empezar con alguien", "Kit Primer Cliente", "Portafolio, correos listos y tu orden de trabajo antes del primer cliente.", "US$12", "#kit-cliente"],
+ ["quiero apoyarme en la IA", "Apuntes para tu IA", "Seis instrucciones para que la IA te ayude con tu trabajo de asistente virtual.", "US$12", "#kit-ia"]
+].map((k,i)=>`<div class="sube" style="--n:${i}"><a href="${k[4]}"><b>${k[0]}</b><h3>${k[1]}</h3><p>${k[2]}</p><u>${k[3]}</u></a></div>`).join('');
+
+const campos=["c-gana", "c-gasto", "c-horas", "c-cobra", "c-comi"];
+const pon=(k,t)=>{const m=raiz.querySelector(`[data-c="${k}"]`);if(m.textContent&&m.textContent!==t){m.classList.remove('cambia');void m.offsetWidth;m.classList.add('cambia')}m.textContent=t};
+const lee=i=>{const e=$(i),n=parseFloat((e.value.trim()||e.placeholder).replace(',','.'));return Number.isFinite(n)&&n>=0?n:NaN};
+const num=(n,d=0)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const llena=()=>{
+  const [gana,gasto,horas,cobra,comi]=campos.map(lee),h=horas*cobra/100,total=gana+gasto,exacta=Math.round(total/h*100)/100/(1-comi/100);
+  const bien=Number.isFinite(exacta)&&h>0&&cobra<=100&&comi<100,t=Math.ceil(exacta*2-1e-9)/2;
+  pon('total',bien?num(total,total%1?2:0):'…');pon('horas',bien?num(h,h%1?1:0):'…');pon('exacta',bien?num(exacta,2):'…');
+  pon('tarifa',bien?num(t,2):'…');pon('paquete',bien?num(t*20):'…')};
+campos.forEach(i=>$(i).oninput=llena);
+llena();
+$('copiar').onclick=async()=>{
+  const t=[...$('texto').children].map(x=>x.textContent).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent='Copiado'}
+  catch{const r=document.createRange();r.selectNodeContents($('texto'));getSelection().removeAllRanges();getSelection().addRange(r);$('copiar').textContent='Texto seleccionado: cópialo'}
+  setTimeout(()=>$('copiar').textContent='Copiar mi cuenta',2500)};
+
+raiz.querySelectorAll('h1 span').forEach((x,i)=>x.style.setProperty('--n',i));
+/* cada parte entra cuando llegas a ella */
+if(!quieto){
+  $('fila').querySelectorAll('li').forEach((x,i)=>{x.animate({opacity:[0,1],translate:['90px 0','0 0']},{duration:700,delay:0,fill:'both',easing:'cubic-bezier(.2,.9,.25,1.05)'}).pause()});
+  const entra=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;entra.unobserve(e.target);e.target.classList.add('ya');
+    if(e.target.id===P+'adentro')$('fila').querySelectorAll('li').forEach((x,i)=>setTimeout(()=>x.getAnimations().forEach(a=>a.play()),150+Math.min(i,5)*90))}),{rootMargin:'0px 0px -18% 0px'});
+  raiz.querySelectorAll('.hoja').forEach(x=>entra.observe(x));
+}
+
+const ojo=new IntersectionObserver(([e])=>$('fija').classList.toggle('ver',!e.isIntersecting));
+ojo.observe(raiz.querySelector('.portada'));
+
+};
+LANDING['cliente']=raiz=>{const P='cliente-';
+
+const F='https://docs.google.com/forms/d/e/',$=i=>document.getElementById(P+i);
+const COMPRA=F+'1FAIpQLSdPz1HeVtuCimUqpQ7WpaOVGPcrR62G5MRgzLcF_e7fNyxwnQ/viewform';
+
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!quieto)document.documentElement.classList.add('anim');
+const planilla=`<span class="tabla" style="display:block"><b class="t">Planilla de tareas y horas</b><table><tr><th>Tarea</th><th>Inicio</th><th>Fin</th><th>Horas</th><th>Estado</th></tr>${[
+ ['Ordenar bandeja y responder','9:00','10:30','1,5','Hecho'],['Presupuesto casa Ruiz','10:30','13:00','2,5','En proceso'],['Registrar facturas de octubre','13:00','15:00','2','Hecho'],['Agendar reuniones de la semana','9:00','9:45','0,75','Hecho'],['Texto para consultas nuevas','9:45','11:00','1,25','Esperando al cliente'],['Ordenar bandeja y responder','11:00','12:00','1','Hecho']
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></span>`;
+const correos=`<span class="tabla" style="display:block"><b class="t">Mis correos</b><ol>${['Bienvenida','Pedir accesos','Avisar de un retraso','Resumen de la semana','Recordar un pago','Decir que no','Avisar una ausencia','Pedir una aclaración','Proponer una mejora','Cerrar y pedir una recomendación'].map(c=>`<li>${c}</li>`).join('')}</ol></span>`;
+// número, título, resumen, muestras, qué hay adentro, datos
+const DOCS=[
+ ['00','Empieza aquí','El orden de uso y la ruta de siete días.',['00_1','00_3'],['Lo que trae el kit y en qué orden usarlo','Una ruta de siete pasos, de una a dos horas cada uno','Doce palabras del trabajo remoto, explicadas'],[['5','páginas'],['PDF','para leer']]],
+ ['01','Guía del portafolio','Qué poner cuando aún no hay clientes.',['01_1','01_5'],['Tus servicios, escritos desde lo que recibe el cliente','Tu frase «Ayudo a…», con seis ejemplos','Ocho muestras de práctica, paso a paso','Capturas limpias, sin datos de otras personas'],[['9','páginas'],['8','muestras de práctica']]],
+ ['02','Plantilla y ejemplos','Tres páginas para pasar a Canva.',['02_1','02_6','02_8'],['La plantilla de tres páginas, lista para copiar','Seis pasos para pasarla a Canva','Dos portafolios terminados, con personas inventadas'],[['12','páginas'],['2','portafolios de ejemplo']]],
+ ['03','Correos listos','Diez correos que se repiten.',['03_1','03_5'],['La plantilla de cada correo y un ejemplo lleno','Una versión corta para WhatsApp','Tu firma y las plantillas de Gmail','Asuntos listos y frases para cuidar el tono'],[['14','páginas'],['10','correos']]],
+ ['04','Tu orden','Carpetas, permisos y rutina.',['04_1','04_2','04_5'],['Una carpeta por cliente, siempre igual','Permisos claros y fáciles de quitar','Una rutina corta para la semana','Listas para empezar y cerrar con un cliente'],[['7','páginas'],['PDF','para leer']]],
+ ['05','Recursos y herramientas','Lo gratis que sí vas a usar.',['05_1','05_4'],['Trece herramientas con versión gratis y para qué sirve cada una','Los atajos de teclado que más se usan','Catorce palabras en inglés que te van a escribir'],[['5','páginas'],['13','herramientas']]],
+ ['+','Planilla de tareas y horas','Las horas se calculan solas.',[planilla],['Anotas inicio y fin, y la planilla hace la cuenta','Un menú para marcar el estado de cada tarea','Un resumen por fechas y una semana de ejemplo'],[['300','filas listas'],['Google Sheets','para editar']]],
+ ['+','Mis correos','Para copiar, pegar y cambiar.',[correos],['Los diez correos en un solo archivo','Cambias los datos y lo que no suene a ti','Los guardas como plantillas de Gmail'],[['10','correos'],['Google Docs o Word','para editar']]]];
+const TONOS=['crema','rosa','blanca'],COLOR=['#F3EDC2','#FAD2E1','#F5B9D0'];
+const hoja=(c,alt='')=>`<span class="pag">${c[0]==='<'?c:`<img src="img/cliente/${c}.jpg" width="794" height="1123" decoding="sync" draggable="false" alt="${alt}">`}</span>`;
+
+/* hojas encimadas: la que tocas se endereza y las demás le hacen lugar */
+function separa(caja,paso){
+  const h=[...caja.children];
+  const abre=k=>h.forEach((e,i)=>{e.classList.toggle('arriba',i===k);
+    e.style.setProperty('--dx',k<0||i===k?'0px':`${Math.sign(i-k)*paso/Math.sqrt(Math.abs(i-k))}%`)});
+  const cual=e=>h.findIndex(x=>x.contains(e.target));
+  caja.addEventListener('pointerover',e=>{if(e.pointerType!=='touch'){const k=cual(e);if(k>=0){caja.dataset.toco=1;abre(k)}}});
+  caja.addEventListener('pointerleave',()=>abre(-1));
+  caja.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){caja.dataset.toco=1;abre(cual(e))}});
+  caja.addEventListener('focusout',()=>abre(-1));
+  return abre;
+}
+
+$('abanico').innerHTML=DOCS.slice(0,6).map((x,i)=>`<button style="--i:${i};--y:${Math.round((i-2.5)**2*2.4)}" data-d="${i}" aria-label="Abrir ${x[1]}"><img src="img/cliente/${x[3][0]}.jpg" width="794" height="1123" alt=""></button>`).join('');
+const abreAbanico=separa($('abanico'),26);
+/* al llegar, el abanico se presenta solo una vez */
+if(!quieto)[0,1,2,3,4,5,-1].forEach((k,n)=>setTimeout(()=>$('abanico').dataset.toco||abreAbanico(k),2000+n*750));
+separa(raiz.querySelector('.pasos'),7);
+
+$('fila').innerHTML=DOCS.map((x,i)=>`<li style="--t:${[-2,1.4,-1,2,-1.6,1,-2,1.6][i]}deg;--tono:${COLOR[i%3]}"><button data-d="${i}" aria-haspopup="dialog"><span class="losa">${hoja(x[3][0])}</span><i>${x[0]==='+'?'archivo':x[0]}</i><strong>${x[1]}</strong><small>${x[2]}</small></button></li>`).join('');
+{ const f=$('fila');let x0=0,s0=0,baja=false,movio=false;
+  const mide=()=>$('riel').style.setProperty('--p',f.scrollLeft/Math.max(1,f.scrollWidth-f.clientWidth));
+  f.addEventListener('scroll',mide,{passive:true});addEventListener('resize',mide);
+  f.onpointerdown=e=>{movio=false;if(e.pointerType!=='mouse'||e.button)return;baja=true;x0=e.clientX;s0=f.scrollLeft};
+  addEventListener('pointermove',e=>{if(!baja)return;const m=e.clientX-x0;if(Math.abs(m)>6){movio=true;f.classList.add('lleva')}if(movio)f.scrollLeft=s0-m});
+  addEventListener('pointerup',()=>{baja=false;f.classList.remove('lleva')});
+  f.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!movio)abreFicha(+b.dataset.d,e,b)});
+  const corre=n=>f.scrollBy({left:n*f.clientWidth*.7,behavior:quieto?'auto':'smooth'});
+  $('atras').onclick=()=>corre(-1);$('adelante').onclick=()=>corre(1);
+}
+$('abanico').addEventListener('click',e=>{const b=e.target.closest('button');if(b)abreFicha(+b.dataset.d,e,b)});
+
+/* la ficha: entra como un círculo de color desde el punto exacto que tocaste */
+const caja=$('ficha'),ola=caja.querySelector('.ola'),papel=caja.querySelector('.ficha');
+let d=0,p=0,punto=[0,0],cerrando=false;
+const circulo=(el,abre,espera,dura)=>{
+  const [x,y]=punto,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+  const k=[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`];
+  return el.animate({clipPath:abre?k:k.reverse()},{duration:dura,delay:espera,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});
+};
+function arma(){
+  const x=DOCS[d],sig=(d+1)%DOCS.length;
+  papel.innerHTML=`<div class="hoja ${TONOS[d%3]}"><button class="cerrar enlace" data-cierra>Cerrar</button><div class="abierta">
+    <div><div class="pila">${hoja(x[3][0],x[1]+', portada')}<em class="cinta"></em></div>
+      <div class="pasa" style="--n:1"><span class="mono" aria-live="polite"></span>${x[3].length>1?'<button class="enlace" data-pasa>Pasar la página</button>':''}</div></div>
+    <div><p class="num" style="--n:1">${x[0]}</p><h2 id="${P}f-titulo" style="--n:2">${x[1]}</h2>
+      <ul style="--n:4">${x[4].map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="datos" style="--n:6">${x[5].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+      <div class="pie" style="--n:7"><a class="boton" href="${COMPRA}">Quiero el kit · US$12</a><button class="enlace" data-sigue="${sig}">Siguiente: ${DOCS[sig][1]}</button></div></div>
+  </div></div>`;
+  papel.scrollTop=0;p=0;cuenta();
+}
+const cuenta=()=>papel.querySelector('.pasa .mono').textContent=DOCS[d][3].length>1?`Muestra ${p+1} de ${DOCS[d][3].length}`:'Así se ve el archivo';
+function abreFicha(k,e,b){
+  const q=b.getBoundingClientRect();
+  punto=e.detail?[e.clientX,e.clientY]:[q.x+q.width/2,q.y+q.height/2];
+  d=k;arma();papel.classList.toggle('entra',!quieto);
+  if(!caja.open){caja.showModal();document.documentElement.style.overflow='hidden'}
+  if(!quieto){circulo(ola,1,0,680);circulo(papel,1,75,700)}
+}
+async function cierra(){
+  if(cerrando)return;cerrando=true;
+  if(!quieto){const a=circulo(papel,0,0,480),b=circulo(ola,0,90,480);await Promise.all([a.finished,b.finished]).catch(()=>{})}
+  caja.close();document.documentElement.style.overflow='';caja.querySelectorAll('.ola,.ficha').forEach(x=>x.getAnimations().forEach(a=>a.cancel()));cerrando=false;
+}
+caja.addEventListener('cancel',e=>{e.preventDefault();cierra()});
+caja.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if('cierra' in b.dataset)cierra();
+  else if(b.dataset.sigue){ola.style.background=COLOR[d%3];abreFicha(+b.dataset.sigue,e,b);papel.querySelector('.cerrar').focus();setTimeout(()=>ola.style.background='',800)}
+  else if('pasa' in b.dataset){
+    const pila=papel.querySelector('.pila'),vieja=pila.querySelector('.pag:not(.sale)');
+    p=(p+1)%DOCS[d][3].length;cuenta();
+    vieja.insertAdjacentHTML('beforebegin',hoja(DOCS[d][3][p],DOCS[d][1]+', página de muestra'));
+    pila.querySelectorAll('.sale').forEach(x=>x.remove());vieja.classList.add('sale');
+    if(quieto)vieja.remove();
+    else vieja.animate({transform:['rotateY(0)','rotateY(-100deg)'],opacity:[1,1,0]},{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.then(()=>vieja.remove());
+  }
+});
+
+$('si').innerHTML=['Ya estás postulando y te pidieron «algo para ver» de tu trabajo','No tienes portafolio porque todavía no has tenido clientes','Te quedas en blanco cuando toca escribir un correo formal','No sabes cómo pedir accesos, avisar un retraso o recordar un pago','Quieres empezar con orden, y no con archivos por todas partes']
+ .map((t,i)=>`<li class="sube" style="--n:${i}"><svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18l8 9L29 5"/></svg>${t}</li>`).join('');
+
+$('otros').innerHTML=[
+ ['estoy mirando','El Mapa','Seis puertas para empezar desde cero y tu primer paso esta semana.','Gratis','#guias'],
+ ['estoy por postular','Kit de Inicio Remoto','Tu CV, tu mensaje, cuánto cobrar y dónde buscar.','US$7','#kit-inicio'],
+ ['quiero apoyarme en la IA','Apuntes para tu IA','Seis instrucciones para que la IA te ayude con tu trabajo de asistente virtual.','US$12','#kit-ia']
+].map((k,i)=>`<div class="sube" style="--n:${i}"><a href="${k[4]}"><b>${k[0]}</b><h3>${k[1]}</h3><p>${k[2]}</p><u>${k[3]}</u></a></div>`).join('');
+
+const campos=['c-nombre','c-fecha','c-carpeta','c-yo'];
+const llena=()=>raiz.querySelectorAll('[data-de]').forEach(m=>{const e=$(m.dataset.de);const t=e.value.trim()||e.placeholder;if(m.textContent&&m.textContent!==t){m.classList.remove('cambia');void m.offsetWidth;m.classList.add('cambia')}m.textContent=t});
+campos.forEach(i=>$(i).oninput=llena);
+llena();
+$('copiar').onclick=async()=>{
+  const t=[...$('texto').children].map(x=>x.textContent).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent='Copiado'}
+  catch{const r=document.createRange();r.selectNodeContents($('texto'));getSelection().removeAllRanges();getSelection().addRange(r);$('copiar').textContent='Texto seleccionado: cópialo'}
+  setTimeout(()=>$('copiar').textContent='Copiar el correo',2500)};
+
+raiz.querySelectorAll('h1 span').forEach((x,i)=>x.style.setProperty('--n',i));
+/* cada parte entra cuando llegas a ella */
+if(!quieto){
+  $('fila').querySelectorAll('li').forEach((x,i)=>{x.animate({opacity:[0,1],translate:['90px 0','0 0']},{duration:700,delay:0,fill:'both',easing:'cubic-bezier(.2,.9,.25,1.05)'}).pause()});
+  const entra=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;entra.unobserve(e.target);e.target.classList.add('ya');
+    if(e.target.id===P+'adentro')$('fila').querySelectorAll('li').forEach((x,i)=>setTimeout(()=>x.getAnimations().forEach(a=>a.play()),150+Math.min(i,5)*90))}),{rootMargin:'0px 0px -18% 0px'});
+  raiz.querySelectorAll('.hoja').forEach(x=>entra.observe(x));
+}
+
+const ojo=new IntersectionObserver(([e])=>$('fija').classList.toggle('ver',!e.isIntersecting));
+ojo.observe(raiz.querySelector('.portada'));
+
+};
+LANDING['ia']=raiz=>{const P='ia-';
+
+const F='https://docs.google.com/forms/d/e/',$=i=>document.getElementById(P+i);
+const COMPRA=F+'1FAIpQLScxgkTLKQaCZkf5Jccgz2k80c6FqGf2DId5cXTa6tIFZwtKtA/viewform';
+
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!quieto)document.documentElement.classList.add('anim');
+// número, título, resumen, muestras, qué hay adentro, datos
+const DOCS=[
+ ["00", "Empieza aquí", "Cómo funciona y qué necesitas.", ["00_1", "00_3"], ["Los tres pasos que se repiten: ficha, borrador y firma", "Lo que tienes que saber del plan gratis", "Diez palabras de vocabulario, explicadas"], [["5", "páginas"], ["3", "pasos"]]],
+ ["01", "Tu ficha de asistente", "Para que la IA te conozca.", ["01_1", "01_2"], ["Una entrevista que la IA te hace a ti", "Los ocho apartados de tu ficha", "Una ficha de ejemplo terminada"], [["5", "páginas"], ["12", "preguntas como máximo"]]],
+ ["02", "Instrucciones para postular", "Tu perfil y tus mensajes.", ["02_1", "02_2"], ["Una instrucción para tu CV y tu perfil de LinkedIn o Workana", "Otra para responder cada oferta", "Qué revisar en cada borrador"], [["4", "páginas"], ["2", "instrucciones"]]],
+ ["03", "Instrucciones para el día a día", "Cuando ya trabajas con alguien.", ["03_1", "03_2"], ["El correo de bienvenida", "El resumen de la semana", "La bandeja y la agenda", "La respuesta a un reclamo"], [["6", "páginas"], ["4", "instrucciones"]]],
+ ["04", "El caso de Andrea", "Las seis instrucciones, usadas.", ["04_1", "04_2", "04_3"], ["Una persona inventada usa el kit de principio a fin", "Lo que le dio a la IA y cómo quedó el borrador", "Lo que corrigió antes de enviarlo, y por qué"], [["8", "páginas"], ["6", "ejemplos resueltos"]]],
+ ["05", "Revisar y cuidar los datos", "Antes de que salga con tu nombre.", ["05_1", "05_2"], ["La lista de diez puntos antes de enviar", "Las señales de que la IA inventó algo", "Lo que nunca se pega en una IA", "Cómo contarle a tu cliente que la usas"], [["4", "páginas"], ["10", "puntos para revisar"]]],
+ ["06", "Atajos", "Todo el kit en una hoja.", ["06_1", "06_3"], ["Una hoja para imprimir o tener al lado", "Frases para pedir cambios sin empezar de cero"], [["3", "páginas"], ["1", "hoja para imprimir"]]],
+ ["+", "Mis instrucciones", "Para copiar sin que se desarmen.", ["<span class=\"tabla\" style=\"display:block\"><b class=\"t\">Mis instrucciones</b><ol><li>Entrevista para tu ficha</li><li>CV y perfil</li><li>Postulación</li><li>Correo de bienvenida</li><li>Resumen semanal</li><li>Bandeja y agenda</li><li>Responder un reclamo</li></ol></span>"], ["La entrevista y las seis instrucciones en un solo archivo", "La frase candado y el pedido de revisión", "Las frases para corregir un borrador"], [["6", "instrucciones y la entrevista"], ["Google Docs o Word", "para editar"]]],
+ ["+", "Mi ficha de asistente", "La plantilla, lista para llenar.", ["<span class=\"tabla\" style=\"display:block\"><b class=\"t\">Mi ficha de asistente</b><ol><li>Datos básicos</li><li>Lo que sé hacer</li><li>Herramientas</li><li>Experiencia que cuenta</li><li>Con quién quiero trabajar</li><li>Mi forma de escribir</li><li>Nunca digas</li><li>Disponibilidad</li></ol></span>"], ["Los ocho apartados, con una guía en cada uno", "La llenas una vez y la pegas antes de cada pedido"], [["8", "apartados"], ["Google Docs o Word", "para editar"]]]];
+const TONOS=['crema','blanca'],COLOR=['#F3EDC2','#F5B9D0'];
+const hoja=(c,alt='')=>`<span class="pag">${c[0]==='<'?c:`<img src="img/ia/${c}.jpg" width="794" height="1123" decoding="sync" draggable="false" alt="${alt}">`}</span>`;
+
+/* hojas encimadas: la que tocas se endereza y las demás le hacen lugar */
+function separa(caja,paso){
+  const h=[...caja.children];
+  const abre=k=>h.forEach((e,i)=>{e.classList.toggle('arriba',i===k);
+    e.style.setProperty('--dx',k<0||i===k?'0px':`${Math.sign(i-k)*paso/Math.sqrt(Math.abs(i-k))}%`)});
+  const cual=e=>h.findIndex(x=>x.contains(e.target));
+  caja.addEventListener('pointerover',e=>{if(e.pointerType!=='touch'){const k=cual(e);if(k>=0){caja.dataset.toco=1;abre(k)}}});
+  caja.addEventListener('pointerleave',()=>abre(-1));
+  caja.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){caja.dataset.toco=1;abre(cual(e))}});
+  caja.addEventListener('focusout',()=>abre(-1));
+  return abre;
+}
+
+$('abanico').innerHTML=[[0, "00_1"], [1, "01_2"], [2, "02_1"], [4, "04_2"], [5, "05_2"], [6, "06_1"]].map(([n,c],i)=>`<button style="--i:${i};--y:${Math.round((i-2.5)**2*2.4)}" data-d="${n}" aria-label="Abrir ${DOCS[n][1]}"><img src="img/ia/${c}.jpg" width="794" height="1123" alt=""></button>`).join('');
+const abreAbanico=separa($('abanico'),26);
+/* al llegar, el abanico se presenta solo una vez */
+if(!quieto)[0,1,2,3,4,5,-1].forEach((k,n)=>setTimeout(()=>$('abanico').dataset.toco||abreAbanico(k),2000+n*750));
+separa(raiz.querySelector('.pasos'),7);
+
+$('fila').innerHTML=DOCS.map((x,i)=>`<li style="--t:${[-2,1.4,-1,2,-1.6,1,-2,1.6][i%8]}deg;--tono:${COLOR[i%2]}"><button data-d="${i}" aria-haspopup="dialog"><span class="losa">${hoja(x[3][0])}</span><i>${x[0]==='+'?'archivo':x[0]}</i><strong>${x[1]}</strong><small>${x[2]}</small></button></li>`).join('');
+{ const f=$('fila');let x0=0,s0=0,baja=false,movio=false;
+  const mide=()=>$('riel').style.setProperty('--p',f.scrollLeft/Math.max(1,f.scrollWidth-f.clientWidth));
+  f.addEventListener('scroll',mide,{passive:true});addEventListener('resize',mide);
+  f.onpointerdown=e=>{movio=false;if(e.pointerType!=='mouse'||e.button)return;baja=true;x0=e.clientX;s0=f.scrollLeft};
+  addEventListener('pointermove',e=>{if(!baja)return;const m=e.clientX-x0;if(Math.abs(m)>6){movio=true;f.classList.add('lleva')}if(movio)f.scrollLeft=s0-m});
+  addEventListener('pointerup',()=>{baja=false;f.classList.remove('lleva')});
+  f.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!movio)abreFicha(+b.dataset.d,e,b)});
+  const corre=n=>f.scrollBy({left:n*f.clientWidth*.7,behavior:quieto?'auto':'smooth'});
+  $('atras').onclick=()=>corre(-1);$('adelante').onclick=()=>corre(1);
+}
+$('abanico').addEventListener('click',e=>{const b=e.target.closest('button');if(b)abreFicha(+b.dataset.d,e,b)});
+
+/* la ficha: entra como un círculo de color desde el punto exacto que tocaste */
+const caja=$('ficha'),ola=caja.querySelector('.ola'),papel=caja.querySelector('.ficha');
+let d=0,p=0,punto=[0,0],cerrando=false;
+const circulo=(el,abre,espera,dura)=>{
+  const [x,y]=punto,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+  const k=[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`];
+  return el.animate({clipPath:abre?k:k.reverse()},{duration:dura,delay:espera,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});
+};
+function arma(){
+  const x=DOCS[d],sig=(d+1)%DOCS.length;
+  papel.innerHTML=`<div class="hoja ${TONOS[d%2]}"><button class="cerrar enlace" data-cierra>Cerrar</button><div class="abierta">
+    <div><div class="pila">${hoja(x[3][0],x[1]+', portada')}<em class="cinta"></em></div>
+      <div class="pasa" style="--n:1"><span class="mono" aria-live="polite"></span>${x[3].length>1?'<button class="enlace" data-pasa>Pasar la página</button>':''}</div></div>
+    <div><p class="num" style="--n:1">${x[0]}</p><h2 id="${P}f-titulo" style="--n:2">${x[1]}</h2>
+      <ul style="--n:4">${x[4].map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="datos" style="--n:6">${x[5].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+      <div class="pie" style="--n:7"><a class="boton" href="${COMPRA}">Quiero el kit · US$12</a><button class="enlace" data-sigue="${sig}">Siguiente: ${DOCS[sig][1]}</button></div></div>
+  </div></div>`;
+  papel.scrollTop=0;p=0;cuenta();
+}
+const cuenta=()=>papel.querySelector('.pasa .mono').textContent=DOCS[d][3].length>1?`Muestra ${p+1} de ${DOCS[d][3].length}`:'Así se ve el archivo';
+function abreFicha(k,e,b){
+  const q=b.getBoundingClientRect();
+  punto=e.detail?[e.clientX,e.clientY]:[q.x+q.width/2,q.y+q.height/2];
+  d=k;arma();papel.classList.toggle('entra',!quieto);
+  if(!caja.open){caja.showModal();document.documentElement.style.overflow='hidden'}
+  if(!quieto){circulo(ola,1,0,680);circulo(papel,1,75,700)}
+}
+async function cierra(){
+  if(cerrando)return;cerrando=true;
+  if(!quieto){const a=circulo(papel,0,0,480),b=circulo(ola,0,90,480);await Promise.all([a.finished,b.finished]).catch(()=>{})}
+  caja.close();document.documentElement.style.overflow='';caja.querySelectorAll('.ola,.ficha').forEach(x=>x.getAnimations().forEach(a=>a.cancel()));cerrando=false;
+}
+caja.addEventListener('cancel',e=>{e.preventDefault();cierra()});
+caja.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if('cierra' in b.dataset)cierra();
+  else if(b.dataset.sigue){ola.style.background=COLOR[d%2];abreFicha(+b.dataset.sigue,e,b);papel.querySelector('.cerrar').focus();setTimeout(()=>ola.style.background='',800)}
+  else if('pasa' in b.dataset){
+    const pila=papel.querySelector('.pila'),vieja=pila.querySelector('.pag:not(.sale)');
+    p=(p+1)%DOCS[d][3].length;cuenta();
+    vieja.insertAdjacentHTML('beforebegin',hoja(DOCS[d][3][p],DOCS[d][1]+', página de muestra'));
+    pila.querySelectorAll('.sale').forEach(x=>x.remove());vieja.classList.add('sale');
+    if(quieto)vieja.remove();
+    else vieja.animate({transform:['rotateY(0)','rotateY(-100deg)'],opacity:[1,1,0]},{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.then(()=>vieja.remove());
+  }
+});
+
+$('si').innerHTML=["Le pides algo a la IA y te devuelve un texto que podría ser de cualquiera", "Te quedas en blanco con tu CV, tus postulaciones o un correo", "No sabes qué puedes pegar en una IA y qué no", "Te preocupa mandar algo con un dato inventado", "Quieres usar IA con tus clientes, y que lo sepan"]
+ .map((t,i)=>`<li class="sube" style="--n:${i}"><svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18l8 9L29 5"/></svg>${t}</li>`).join('');
+
+$('otros').innerHTML=[
+ ["estoy mirando", "El Mapa", "Seis puertas para empezar desde cero y tu primer paso esta semana.", "Gratis", "#guias"],
+ ["estoy por postular", "Kit de Inicio Remoto", "Tu CV, tu mensaje, cuánto cobrar y dónde buscar.", "US$7", "#kit-inicio"],
+ ["tengo que empezar con alguien", "Kit Primer Cliente", "Portafolio, correos listos y tu orden de trabajo antes del primer cliente.", "US$12", "#kit-cliente"]
+].map((k,i)=>`<div class="sube" style="--n:${i}"><a href="${k[4]}"><b>${k[0]}</b><h3>${k[1]}</h3><p>${k[2]}</p><u>${k[3]}</u></a></div>`).join('');
+
+const campos=["c-que", "c-quien", "c-tono", "c-largo"];
+const llena=()=>raiz.querySelectorAll('[data-de]').forEach(m=>{const e=$(m.dataset.de);const t=e.value.trim()||e.placeholder;if(m.textContent&&m.textContent!==t){m.classList.remove('cambia');void m.offsetWidth;m.classList.add('cambia')}m.textContent=t});
+campos.forEach(i=>$(i).oninput=llena);
+llena();
+$('copiar').onclick=async()=>{
+  const t=[...$('texto').children].map(x=>x.textContent).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copiar').textContent='Copiado'}
+  catch{const r=document.createRange();r.selectNodeContents($('texto'));getSelection().removeAllRanges();getSelection().addRange(r);$('copiar').textContent='Texto seleccionado: cópialo'}
+  setTimeout(()=>$('copiar').textContent='Copiar el pedido',2500)};
+
+raiz.querySelectorAll('h1 span').forEach((x,i)=>x.style.setProperty('--n',i));
+/* cada parte entra cuando llegas a ella */
+if(!quieto){
+  $('fila').querySelectorAll('li').forEach((x,i)=>{x.animate({opacity:[0,1],translate:['90px 0','0 0']},{duration:700,delay:0,fill:'both',easing:'cubic-bezier(.2,.9,.25,1.05)'}).pause()});
+  const entra=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;entra.unobserve(e.target);e.target.classList.add('ya');
+    if(e.target.id===P+'adentro')$('fila').querySelectorAll('li').forEach((x,i)=>setTimeout(()=>x.getAnimations().forEach(a=>a.play()),150+Math.min(i,5)*90))}),{rootMargin:'0px 0px -18% 0px'});
+  raiz.querySelectorAll('.hoja').forEach(x=>entra.observe(x));
+}
+
+const ojo=new IntersectionObserver(([e])=>$('fija').classList.toggle('ver',!e.isIntersecting));
+ojo.observe(raiz.querySelector('.portada'));
+
+};
+
+
+/* cada parte entra cuando llegas a ella */
+document.querySelectorAll('.propia h1').forEach(h=>[...h.children].forEach((x,i)=>x.style.setProperty('--n',i)));
+if(!quieto){
+  const entra=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){entra.unobserve(e.target);e.target.classList.add('ya')}}),{rootMargin:'0px 0px -14% 0px'});
+  document.querySelectorAll('.propia .hoja').forEach(x=>entra.observe(x));
+}
+const leido=()=>document.querySelector('header').style.setProperty('--leido',scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+addEventListener('scroll',leido,{passive:true});
+
+/* navegación: cada página es un #nombre; algunos llevan a una parte dentro de Recursos */
+const PARTES={test:'s-test',guias:'s-guias',calculadora:'s-copiar',correo:'s-copiar',pedido:'s-copiar'};
+const NOMBRE={inicio:'Remoto Gaby',recursos:'Recursos gratis',kits:'Kits','quien-soy':'Quién soy','kit-inicio':'Kit de Inicio Remoto','kit-cliente':'Kit Primer Cliente','kit-ia':'Apuntes para tu IA'};
+const alto={};let ahora='',porClic=false;
+const baja=(i,suave)=>$(i).scrollIntoView({behavior:suave&&!quieto?'smooth':'instant'});
+function ve(){
+  let h=location.hash.slice(1);if(!NOMBRE[h]&&!PARTES[h])h='inicio';
+  const parte=PARTES[h],v=parte?'recursos':h,misma=v===ahora;
+  if(!misma){
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.documentElement.style.overflow='';
+    document.querySelectorAll('.vista').forEach(x=>x.hidden=x.id!=='v-'+v);ahora=v;
+    const kit=v.startsWith('kit-')&&v.slice(4);
+    if(kit&&LANDING[kit]){LANDING[kit]($('v-'+v));delete LANDING[kit]}
+    document.body.classList.toggle('kit-abierto',!!kit);
+    document.title=v==='inicio'?NOMBRE[v]:NOMBRE[v]+' · Remoto Gaby';
+    document.querySelectorAll('header nav a').forEach(a=>{const si=a.hash==='#'+v||(kit&&a.hash==='#kits');si?a.setAttribute('aria-current',a.hash==='#'+v?'page':'true'):a.removeAttribute('aria-current')});
+    const c=$('cta');c.textContent=kit?'Quiero el kit · '+KITS[kit].p:'Haz el test gratis';c.href=kit?$('v-'+v).querySelector('[data-compra]').href:'#test';
+  }
+  if(HERR.includes(h))ponHerr(HERR.indexOf(h));
+  if(parte)baja(parte,misma);
+  else scrollTo({top:porClic?0:alto[v]||0,behavior:misma&&!quieto?'smooth':'instant'});
+  porClic=false;leido();
+}
+history.scrollRestoration='manual';
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-baja]');if(b)return baja(b.dataset.baja,1);
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  porClic=true;alto[ahora]=scrollY;if(a.hash===location.hash){e.preventDefault();ve()}
+});
+addEventListener('hashchange',ve);ve();
+}
+</script>
+</body>
+</html>
